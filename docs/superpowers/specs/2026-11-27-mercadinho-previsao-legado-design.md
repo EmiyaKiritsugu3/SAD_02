@@ -37,18 +37,19 @@ Aproximar o Mercadinho Seridó da leitura de SAD do projeto legado (frigorífico
 
 Com 10 produtos, dois gráficos lado a lado deixavam o histórico de 52 semanas pequeno e duplicavam o controle de produto. A aba passou a ter **um único gráfico largo** de 52 + 4, com um produto selecionável. A tabela de erro e a de próximas semanas continuam mostrando todos os produtos.
 
-## Atualização — estoque mínimo automático
+## Atualização — estoque de segurança automático
 
-O mínimo deixou de ser um número fixo. A regra passou a ser:
+O estoque de segurança deixou de ser um número fixo. A regra passou a ser:
 
 ```text
-mínimo = estoque mínimo manual > 0
-         ? estoque mínimo manual
-         : (previsão da semana ÷ 7) × dias de cobertura
+segurança = estoque de segurança manual > 0
+            ? estoque de segurança manual
+            : (previsão da semana ÷ 7) × dias de cobertura
 ```
 
 - **Cobertura:** controle em Compras, de 1 a 7 dias, padrão 1; persistido em `politica.diasCobertura` no estado v2.
-- **Override:** o campo “Estoque mínimo manual” no produto substitui o automático quando maior que 0; 0 significa automático.
+- **Override:** o campo “Estoque de segurança manual” no produto substitui o automático quando maior que 0; 0 significa automático.
+- **Chave interna:** o estado v2 continua usando `estoqueMinimo` no produto por compatibilidade; na interface, o conceito é “estoque de segurança”.
 - **Exemplo:** os 10 produtos usam 0 (automático); Compras em **R$ 2.350,10**.
-- **Transparência:** a coluna Mínimo mostra `auto`/`manual` e o “Como calculamos” mostra o valor e a origem.
-- **Fora de escopo:** erro do modelo no mínimo, lead time, validade e cobertura por produto.
+- **Transparência:** a coluna Segurança mostra `auto`/`manual` e o “Como calculamos” mostra o valor e a origem.
+- **Fora de escopo:** erro do modelo na segurança, lead time, validade e cobertura por produto.

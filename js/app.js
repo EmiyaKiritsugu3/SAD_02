@@ -566,10 +566,10 @@ const App = (() => {
         return `<strong>${fmtQtd(item.sugestao)} ${esc(p.unidade)}</strong>`;
       })();
       const custo = item.semDados || item.sugestao === 0 ? "—" : fmtBRL(item.custo);
-      const origemMinimo = item.minimoManual ? "manual" : "auto";
-      const minimo = item.semDados
+      const origemSeguranca = item.segurancaManual ? "manual" : "auto";
+      const seguranca = item.semDados
         ? `<span class="sem-dados">—</span>`
-        : `<span class="minimo-valor">${fmtQtd(item.minimo)}</span> <small class="minimo-origem">${origemMinimo}</small>`;
+        : `<span class="seguranca-valor">${fmtQtd(item.seguranca)}</span> <small class="seguranca-origem">${origemSeguranca}</small>`;
       return `
         <tr class="linha-produto ${p.id === produtoSel.id ? "selecionado" : ""}"
             data-produto="${esc(p.id)}" data-nome="${esc(normalizarBusca(p.nome))}"
@@ -577,7 +577,7 @@ const App = (() => {
           <td><span class="produto-nome"><strong>${esc(p.nome)}</strong><small>${esc(p.unidade)}</small></span></td>
           <td class="num">${previsao}</td>
           <td class="num">${fmtQtd(p.estoqueAtual)}</td>
-          <td class="num">${minimo}</td>
+          <td class="num">${seguranca}</td>
           <td class="num">${compra}</td>
           <td class="num">${custo}</td>
         </tr>`;
@@ -601,23 +601,23 @@ const App = (() => {
       </div>
       <section class="card" aria-labelledby="titulo-lista-compras">
         <div class="card-head">
-          <div><h2 id="titulo-lista-compras">Lista de compras</h2><p>Previsão da próxima semana + mínimo − estoque atual.</p></div>
+          <div><h2 id="titulo-lista-compras">Lista de compras</h2><p>Previsão da próxima semana + segurança − estoque atual.</p></div>
           <span class="badge" id="badge-filtro" data-total="${itens.length}">${visiveis.length} de ${itens.length}</span>
         </div>
         <div class="filtro">
           <label for="filtro-compras">Buscar</label>
           <input id="filtro-compras" data-campo="filtro" type="search" placeholder="Nome do produto" value="${esc(state.filtro)}">
-          <label for="cobertura-minimo">Cobertura do mínimo</label>
-          <input id="cobertura-minimo" class="filtro-numero" data-campo="cobertura" type="number" min="1" max="7" step="1" value="${state.diasCobertura}" inputmode="numeric">
+          <label for="cobertura-seguranca">Cobertura de segurança</label>
+          <input id="cobertura-seguranca" class="filtro-numero" data-campo="cobertura" type="number" min="1" max="7" step="1" value="${state.diasCobertura}" inputmode="numeric">
           <span class="filtro-unidade">dia(s)</span>
         </div>
         <div class="tabela-wrap">
           <table id="tabela-compras">
-            <thead><tr><th>Produto</th><th class="num">Previsão</th><th class="num">Estoque</th><th class="num">Mínimo</th><th class="num">Comprar</th><th class="num">Custo</th></tr></thead>
+            <thead><tr><th>Produto</th><th class="num">Previsão</th><th class="num">Estoque</th><th class="num">Segurança</th><th class="num">Comprar</th><th class="num">Custo</th></tr></thead>
             <tbody>${linhas}<tr id="sem-resultado" hidden><td colspan="6" class="sem-dados">Nenhum produto encontrado.</td></tr></tbody>
           </table>
         </div>
-        <p class="nota">Mínimo automático = previsão da semana ÷ 7 × cobertura. Um estoque mínimo manual no produto substitui o automático. O estoque é atualizado por você; o app não controla o caixa nem as compras.</p>
+        <p class="nota">Segurança automática = previsão da semana ÷ 7 × cobertura. Um estoque de segurança manual no produto substitui o automático. O estoque é atualizado por você; o app não controla o caixa nem as compras.</p>
       </section>
       ${renderGraficoProduto(produtoSel, dadosSel, itemSel)}
     `;
@@ -663,8 +663,8 @@ const App = (() => {
     const backtest = reais.length > 0
       ? `<div class="tabela-wrap"><table class="tabela-backtest"><thead><tr><th>Semana</th><th class="num">Previsto</th><th class="num">Real</th></tr></thead><tbody>${reais.map((real, i) => `<tr><td>${fmtData(semanasBacktest[i])}</td><td class="num">${fmtQtd(previstos[i])} ${esc(produto.unidade)}</td><td class="num">${fmtQtd(real)} ${esc(produto.unidade)}</td></tr>`).join("")}</tbody></table></div>`
       : `<p class="sem-dados">Backtest indisponível para este produto.</p>`;
-    const minimo = item?.minimo ?? 0;
-    const origemMinimo = item?.minimoManual ? "manual" : rotuloCobertura(state.diasCobertura);
+    const seguranca = item?.seguranca ?? 0;
+    const origemSeguranca = item?.segurancaManual ? "manual" : rotuloCobertura(state.diasCobertura);
     return `
       <section class="card grafico-card" aria-labelledby="grafico-produto">
         <div class="card-head">
@@ -681,10 +681,10 @@ const App = (() => {
           </div>
           <p><strong>Backtest:</strong> últimas ${reais.length} semanas.</p>
           ${backtest}
-          <code class="formula">compra = max(0, previsão + mínimo − estoque)
+          <code class="formula">compra = max(0, previsão + segurança − estoque)
 previsão = ${fmtQtd(dados.previsao)} ${esc(produto.unidade)}
 estoque = ${fmtQtd(produto.estoqueAtual)} ${esc(produto.unidade)}
-mínimo = ${fmtQtd(minimo)} ${esc(produto.unidade)} (${esc(origemMinimo)})</code>
+segurança = ${fmtQtd(seguranca)} ${esc(produto.unidade)} (${esc(origemSeguranca)})</code>
         </details>
       </section>`;
   }
@@ -803,8 +803,8 @@ mínimo = ${fmtQtd(minimo)} ${esc(produto.unidade)} (${esc(origemMinimo)})</code
     const p = editando || { nome: "", unidade: "un", custo: "", preco: "", estoqueAtual: 0, estoqueMinimo: 0 };
     const opcoesUnidade = Produtos.UNIDADES.map((u) => `<option value="${u}" ${p.unidade === u ? "selected" : ""}>${u}</option>`).join("");
     const linhas = state.produtos.map((produto) => {
-      const minimo = produto.estoqueMinimo > 0
-        ? `${fmtQtd(produto.estoqueMinimo)} ${esc(produto.unidade)} <small class="minimo-origem">manual</small>`
+      const seguranca = produto.estoqueMinimo > 0
+        ? `${fmtQtd(produto.estoqueMinimo)} ${esc(produto.unidade)} <small class="seguranca-origem">manual</small>`
         : `<span class="sem-dados">auto</span>`;
       return `
       <tr>
@@ -812,7 +812,7 @@ mínimo = ${fmtQtd(minimo)} ${esc(produto.unidade)} (${esc(origemMinimo)})</code
         <td class="num">${fmtBRL(produto.custo)}</td>
         <td class="num">${fmtBRL(produto.preco)}</td>
         <td class="num">${fmtQtd(produto.estoqueAtual)} ${esc(produto.unidade)}</td>
-        <td class="num">${minimo}</td>
+        <td class="num">${seguranca}</td>
         <td>
           <div class="acoes-linha">
             <button class="botao secundario pequeno" type="button" data-acao="editar-produto" data-produto="${esc(produto.id)}">Editar</button>
@@ -844,7 +844,7 @@ mínimo = ${fmtQtd(minimo)} ${esc(produto.unidade)} (${esc(origemMinimo)})</code
             <label class="campo">Estoque atual
               <input name="estoqueAtual" type="number" min="0" step="0.1" value="${valorForm(p.estoqueAtual)}" inputmode="decimal">
             </label>
-            <label class="campo">Estoque mínimo manual
+            <label class="campo">Estoque de segurança manual
               <input name="estoqueMinimo" type="number" min="0" step="0.1" value="${valorForm(p.estoqueMinimo)}" inputmode="decimal">
               <small class="campo-ajuda">0 = automático (previsão ÷ 7 × cobertura)</small>
             </label>
@@ -866,7 +866,7 @@ mínimo = ${fmtQtd(minimo)} ${esc(produto.unidade)} (${esc(origemMinimo)})</code
         </div>
         <div class="tabela-wrap">
           <table class="lista-produtos">
-            <thead><tr><th>Produto</th><th class="num">Custo</th><th class="num">Preço</th><th class="num">Estoque</th><th class="num">Mínimo</th><th></th></tr></thead>
+            <thead><tr><th>Produto</th><th class="num">Custo</th><th class="num">Preço</th><th class="num">Estoque</th><th class="num">Segurança</th><th></th></tr></thead>
             <tbody>${linhas || `<tr><td colspan="6" class="sem-dados">Nenhum produto cadastrado.</td></tr>`}</tbody>
           </table>
         </div>

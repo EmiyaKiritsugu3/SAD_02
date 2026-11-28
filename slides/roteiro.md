@@ -31,9 +31,9 @@
 
 ## 5. Arquitetura SAD (50 s)
 
-- **Dados:** produtos, vendas diárias, estoque atual e estoque mínimo.
+- **Dados:** produtos, vendas diárias, estoque atual e estoque de segurança.
 - **Modelos:** média móvel, suavização exponencial, regressão e backtest.
-- **Conhecimento:** unidade de medida, cobertura do estoque mínimo e regra de compra.
+- **Conhecimento:** unidade de medida, cobertura de segurança e regra de compra.
 - **Interface:** Compras, Previsão, Vendas e Produtos.
 - “O SAD não substitui o caixa/ERP: consome os dados e devolve decisão.”
 
@@ -48,16 +48,16 @@
 
 ## 7. Regra da compra (1 min 10 s)
 
-- `mínimo = previsão ÷ 7 × cobertura` (1 dia por padrão) ou o valor manual do produto.
-- `necessidade = max(0, previsão + mínimo − estoque atual)`.
+- `segurança = previsão ÷ 7 × cobertura` (1 dia por padrão) ou o valor manual do produto.
+- `necessidade = max(0, previsão + segurança − estoque atual)`.
 - `un` arredonda para cima; `kg` e `L` usam uma casa decimal.
-- Exemplo do arroz: mínimo 39,1 ÷ 7 = 5,6; 39,1 + 5,6 − 8 = 36,7 → **37 unidades**; a R$ 22,50 → **R$ 832,50**.
+- Exemplo do arroz: segurança 39,1 ÷ 7 = 5,6; 39,1 + 5,6 − 8 = 36,7 → **37 unidades**; a R$ 22,50 → **R$ 832,50**.
 - O dono decide a compra final; o app é uma sugestão.
 - Limite: o estoque é atualizado manualmente; o app não é um PDV.
 
 ## 8. Demonstração (1 min 30 s)
 
-1. Abrir **Compras**: mostrar a lista, a cobertura do mínimo (1 dia), o custo total e os produtos sem dados.
+1. Abrir **Compras**: mostrar a lista, a cobertura de segurança (1 dia), o custo total e os produtos sem dados.
 2. Selecionar **Arroz**: abrir o gráfico 12 + 4 e “Como calculamos”.
 3. Ir para **Previsão**: mostrar a semana de referência, o gráfico de 52 + 4, a tabela de erro e as próximas 4 semanas. Trocar o método e o produto, depois voltar para o automático.
 4. Ir para **Vendas**: lançar o dia, alterar uma quantidade, salvar e alternar **Dia / Semana / Mês / Ano** no resumo.
@@ -67,7 +67,7 @@
 
 ## 9. Entrega e limites (50 s)
 
-- **Entrega:** 4 abas, previsão com 52 + 4, mínimo automático com override manual, compra sugerida, exemplo rotulado, dados no navegador, 77 testes e deploy no GitHub Pages.
+- **Entrega:** 4 abas, previsão com 52 + 4, segurança automática com override manual, compra sugerida, exemplo rotulado, dados no navegador, 77 testes e deploy no GitHub Pages.
 - **Limites:** estoque manual; sem lead time, validade, orçamento, fornecedores, CSV ou multiusuário.
 - **Próximo passo:** validar com um mercadinho real e, depois, integrar ao caixa/ERP.
 - A versão frigorífico ficou preservada como legado no Git.
@@ -94,7 +94,7 @@ O MVP não modela validade. É uma evolução natural: incluir validade, lead ti
 77 testes automatizados, smoke test com Playwright e um conjunto de exemplo reproduzível. A validação com dados reais de um mercadinho é o próximo passo.
 
 **“O que é real e o que é ilustrativo?”**
-O conjunto inicial de 10 produtos, 52 semanas e mínimos automáticos é ilustrativo e está rotulado. Os dados que o dono digita são reais e ficam no navegador. Não há dados públicos nesta versão.
+O conjunto inicial de 10 produtos, 52 semanas e estoques de segurança automáticos é ilustrativo e está rotulado. Os dados que o dono digita são reais e ficam no navegador. Não há dados públicos nesta versão.
 
 **“Por que o estoque é manual?”**
 Para manter o MVP simples e não duplicar um PDV. O dono atualiza o estoque depois de comprar/vender; a recomendação usa esse número.
