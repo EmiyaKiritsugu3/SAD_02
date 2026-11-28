@@ -2,6 +2,7 @@
 
 **Duração alvo:** 10–12 minutos + perguntas.
 **Deck:** `slides.html` (interativo) ou `slides.pdf` (backup).
+**Cola rápida:** `docs/demo-rapida.md` (5 passos, números e plano B).
 **Atalhos no HTML:** →/espaço avançam; ← voltam; `F` tela cheia; `N` notas do apresentador.
 
 ## 1. Abertura (30 s)

@@ -37,10 +37,11 @@ Abra `http://localhost:8000` e limpe o `localStorage` para carregar o exemplo.
 9. **Seleção em Compras:** clique em Feijão; o foco deve ir para o título do gráfico e a linha deve ficar com `aria-selected="true"`.
 10. **Vendas (dia):** a data deve abrir em hoje, com os 10 produtos e os valores do exemplo.
 11. **Períodos:** alterne **Dia / Semana / Mês / Ano** e confira o intervalo e o total:
-    - Dia: `27/11/2026` → **R$ 814,60**;
+    - Dia: o dia de hoje (o app abre em hoje). No exemplo em 28/11/2026, **R$ 621,90**;
     - Semana: `23/11 a 29/11/2026` → **R$ 3.555,50**;
     - Mês: `Novembro de 2026` → **R$ 14.496,90**;
     - Ano: `2026` → **R$ 158.168,40**.
+    - Dia, mês e ano são visões do exemplo; use o valor exibido na tela.
 12. **Salvar dia:** altere o arroz para `9`, salve e volte para Compras; a previsão e a compra devem ser recalculadas. O dia continua salvo no `localStorage`.
 13. **Excluir dia:** exclua o dia salvo e confirme que ele some do resumo; a semana pode continuar com os outros dias.
 14. **Falha de gravação:** no console, faça `Storage.prototype.setItem = () => { throw new Error("quota"); }` e salve; o banner “Não foi possível gravar os dados…” deve aparecer, junto com o toast de erro.
@@ -66,9 +67,9 @@ Abra `http://localhost:8000` e limpe o `localStorage` para carregar o exemplo.
 - Compras → total **R$ 2.350,10**; Arroz **5,6 AUTO / 37 un / R$ 832,50**.
 - Cobertura 2 dias → total **R$ 2.733,16**; Arroz **11,2 AUTO**.
 - Override manual do Arroz (4) → **36 un / R$ 810,00**; a cobertura continua valendo para os outros.
-- Vendas (exemplo em 27/11/2026) → Dia **R$ 814,60**, Semana **R$ 3.555,50**, Mês **R$ 14.496,90**, Ano **R$ 158.168,40**.
+- Vendas (exemplo em 28/11/2026) → Dia **R$ 621,90**, Semana **R$ 3.555,50**, Mês **R$ 14.496,90**, Ano **R$ 158.168,40**.
 - Previsão → 52 opções de semana, 1 gráfico de 52 + 4, 10 linhas na tabela de erro, 10 produtos × 4 semanas na tabela de próximas semanas.
-- Salvar dia → previsão/compra recalculadas; `localStorage` v2 com 362 dias no exemplo.
+- Salvar dia → previsão/compra recalculadas; `localStorage` v2 com 363 dias no exemplo em 28/11/2026.
 - Falha de `setItem` → banner persistente + toast de erro.
 - Nome de 60 caracteres → sem overflow em 360 px.
 - Filtro `cafe` → Café encontrado; badge atualizado.
