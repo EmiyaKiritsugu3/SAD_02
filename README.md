@@ -56,7 +56,7 @@ A **cobertura de segurança** fica na lista de compras: 1 dia por padrão, ajust
 
 ## Dados de exemplo
 
-Na primeira abertura, o app carrega 10 produtos e 52 semanas de vendas diárias ilustrativas (01/12/2025 a 27/11/2026; a semana corrente vai até hoje), marcadas como **dados de exemplo**. Os produtos do exemplo usam **estoque de segurança 0 (automático, 1 dia da previsão)**. Em **Produtos** é possível:
+Na primeira abertura, o app carrega 10 produtos e as últimas 52 semanas de vendas diárias ilustrativas (até hoje; a semana corrente vai até a data atual), marcadas como **dados de exemplo**. Os produtos do exemplo usam **estoque de segurança 0 (automático, 1 dia da previsão)**. Em **Produtos** é possível:
 
 - **Carregar exemplo** — restaura o conjunto de exemplo.
 - **Limpar dados** — apaga produtos e vendas e começa do zero.
@@ -76,6 +76,7 @@ Abra:
 - App: <http://localhost:8000>
 - Slides: <http://localhost:8000/slides.html>
 - PDF: `slides.pdf`
+- Cola rápida da demo: [`docs/demo-rapida.md`](docs/demo-rapida.md)
 
 ## Testes
 
