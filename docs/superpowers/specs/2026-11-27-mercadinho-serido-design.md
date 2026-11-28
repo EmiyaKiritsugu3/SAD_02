@@ -4,7 +4,7 @@
 **Status:** MVP aprovado para implementação
 **Substitui:** a versão frigorífico (SAD de abate/estoque), que permanece no histórico do Git.
 
-> **Atualização 2026-11-28:** na interface, o campo passou a ser chamado **estoque de segurança**; a chave interna `estoqueMinimo` foi mantida por compatibilidade. A regra vigente está na spec de Previsão.
+> **Atualização 2026-11-28:** na interface, o campo passou a ser chamado **estoque de segurança**; a chave interna `estoqueMinimo` foi mantida por compatibilidade. A previsão passou a ser da **próxima semana** (52 + 1); o backtest continua de 4 semanas. A regra vigente está na spec de Previsão.
 
 ## 1. Contexto e objetivo
 

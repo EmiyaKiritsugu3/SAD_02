@@ -199,12 +199,12 @@ const App = (() => {
         return {
           metodo: "mediaMovel",
           params,
-          prev4: Previsao.prever(valores, "mediaMovel", params, 4),
+          proxima: Previsao.prever(valores, "mediaMovel", params, 1)[0],
           metricas: Previsao.backtest(valores, "mediaMovel", params, 4),
         };
       }
       const escolha = Previsao.escolherMelhor(valores, 4);
-      return { ...escolha, prev4: Previsao.prever(valores, escolha.metodo, escolha.params, 4) };
+      return { ...escolha, proxima: Previsao.prever(valores, escolha.metodo, escolha.params, 1)[0] };
     }
     let params = {};
     if (metodo === "ses") params = { alfa: Number(state.parametros.alfa) || 0.3 };
@@ -215,7 +215,7 @@ const App = (() => {
     return {
       metodo,
       params,
-      prev4: Previsao.prever(valores, metodo, params, 4),
+      proxima: Previsao.prever(valores, metodo, params, 1)[0],
       metricas: Previsao.backtest(valores, metodo, params, 4),
     };
   }
@@ -296,7 +296,7 @@ const App = (() => {
     for (const produto of state.produtos) {
       const serie = Vendas.serieSemanal(state.dias, produto.id);
       const prev = calcularPrevisao(serie.valores);
-      mapa[produto.id] = { serie, prev, previsao: prev?.prev4?.[0] ?? null };
+      mapa[produto.id] = { serie, prev, previsao: prev?.proxima ?? null };
     }
     return mapa;
   }
@@ -323,7 +323,7 @@ const App = (() => {
       .map((p) => `<option value="${esc(p.id)}" ${p.id === produto.id ? "selected" : ""}>${esc(p.nome)}</option>`)
       .join("");
     const futuras = temPrevisao
-      ? dados.prev.prev4.map((_, i) => fmtData(Vendas.adicionarSemanas(histSemanas.at(-1), i + 1)))
+      ? [fmtData(Vendas.adicionarSemanas(histSemanas.at(-1), 1))]
       : [];
 
     let grafico = `<p class="sem-dados">Sem vendas registradas até a semana de referência.</p>`;
@@ -331,7 +331,7 @@ const App = (() => {
       const labels = [...histSemanas.map(fmtData), ...futuras];
       const historico = [...hist, ...new Array(futuras.length).fill(null)];
       const linhaPrevisao = temPrevisao
-        ? [...new Array(Math.max(0, hist.length - 1)).fill(null), hist.at(-1), ...dados.prev.prev4]
+        ? [...new Array(Math.max(0, hist.length - 1)).fill(null), hist.at(-1), dados.prev.proxima]
         : [];
       const series = temPrevisao
         ? [
@@ -345,7 +345,7 @@ const App = (() => {
         width: 1000,
         height: 360,
         rotuloY: produto.unidade,
-        ariaLabel: `${produto.nome}: histórico de até 52 semanas e previsão das próximas 4.`,
+        ariaLabel: `${produto.nome}: histórico de até 52 semanas e previsão da próxima semana.`,
       });
     }
 
@@ -365,7 +365,7 @@ const App = (() => {
         <div class="card-head">
           <div>
             <h2 id="prev-${esc(produto.id)}">${esc(produto.nome)}</h2>
-            <p>Histórico de até 52 semanas e previsão das próximas 4.</p>
+            <p>Histórico de até 52 semanas e previsão da próxima semana.</p>
           </div>
           <label class="campo campo-produto">Produto
             <select data-previsao-select aria-label="Produto do gráfico">${opcoesProduto}</select>
@@ -450,13 +450,13 @@ const App = (() => {
     }).join("");
 
     const semanasFuturas = referencia
-      ? [0, 1, 2, 3].map((i) => Vendas.adicionarSemanas(referencia, i + 1))
+      ? [Vendas.adicionarSemanas(referencia, 1)]
       : [];
     const linhasProximas = referencia ? state.produtos.map((produto) => {
-      const valores = [0, 1, 2, 3].map((i) => mapa[produto.id].prev?.prev4?.[i]);
+      const valor = mapa[produto.id].prev?.proxima;
       return `<tr>
         <td><span class="produto-nome"><strong>${esc(produto.nome)}</strong><small>${esc(produto.unidade)}</small></span></td>
-        ${valores.map((valor) => `<td class="num">${valor == null ? "—" : fmtQtd(valor)}</td>`).join("")}
+        <td class="num">${valor == null ? "—" : fmtQtd(valor)}</td>
       </tr>`;
     }).join("") : `<tr><td colspan="${semanasFuturas.length + 1}" class="sem-dados">Sem vendas registradas até a referência.</td></tr>`;
 
@@ -481,13 +481,13 @@ const App = (() => {
       <section class="card" aria-labelledby="titulo-proximas">
         <div class="card-head">
           <div>
-            <h2 id="titulo-proximas">Próximas 4 semanas</h2>
-            <p>Previsão das 4 semanas seguintes à semana de referência.</p>
+            <h2 id="titulo-proximas">Próxima semana</h2>
+            <p>Previsão da semana seguinte à semana de referência.</p>
           </div>
         </div>
         <div class="tabela-wrap">
           <table class="tabela-previsao">
-            <caption>Quantidade prevista por produto, na unidade de cada um.</caption>
+            <caption>Quantidade prevista por produto para a próxima semana, na unidade de cada um.</caption>
             <thead><tr><th>Produto</th>${semanasFuturas.map((s) => `<th class="num">${fmtData(s)}</th>`).join("")}</tr></thead>
             <tbody>${linhasProximas}</tbody>
           </table>
@@ -506,7 +506,7 @@ const App = (() => {
           <li><strong>Suavização exponencial:</strong> dá mais peso às semanas recentes; o alfa controla a velocidade de reação.</li>
           <li><strong>Regressão linear:</strong> ajusta uma tendência aos dados; funciona melhor quando a demanda cresce ou cai de forma constante.</li>
           <li><strong>Automático:</strong> testa os três métodos nas últimas 4 semanas e escolhe o de menor MAE.</li>
-          <li><strong>Semana de referência:</strong> corta o histórico no ponto escolhido; a previsão é sempre das 4 semanas seguintes.</li>
+          <li><strong>Semana de referência:</strong> corta o histórico no ponto escolhido; a previsão é da semana seguinte.</li>
           <li><strong>Semana corrente:</strong> se ainda não terminou, entra no histórico com os dias já lançados; a previsão é revista quando a semana fecha.</li>
           <li><strong>Limite:</strong> o histórico é ilustrativo. Lance as vendas diárias para usar os dados reais do mercadinho.</li>
         </ul>
@@ -642,10 +642,10 @@ const App = (() => {
     const ultima = semanas.at(-1);
     const labels = [
       ...semanas.map(fmtData),
-      ...prev.prev4.map((_, i) => fmtData(Vendas.adicionarSemanas(ultima, i + 1))),
+      fmtData(Vendas.adicionarSemanas(ultima, 1)),
     ];
-    const historico = [...hist, null, null, null, null];
-    const previsao = [...new Array(hist.length - 1).fill(null), hist.at(-1), ...prev.prev4];
+    const historico = [...hist, null];
+    const previsao = [...new Array(hist.length - 1).fill(null), hist.at(-1), prev.proxima];
     const grafico = Charts.linha({
       series: [
         { nome: "Histórico", valores: historico, cor: "#b5522f" },
@@ -668,8 +668,8 @@ const App = (() => {
     return `
       <section class="card grafico-card" aria-labelledby="grafico-produto">
         <div class="card-head">
-          <div><h2 id="grafico-produto" tabindex="-1">${esc(produto.nome)}</h2><p>Últimas ${nHist} semanas e previsão das próximas 4.</p></div>
-          <span class="badge">${nHist} + 4 · ${esc(produto.unidade)}</span>
+          <div><h2 id="grafico-produto" tabindex="-1">${esc(produto.nome)}</h2><p>Últimas ${nHist} semanas e previsão da próxima semana.</p></div>
+          <span class="badge">${nHist} + 1 · ${esc(produto.unidade)}</span>
         </div>
         ${grafico}
         <details class="detalhes">

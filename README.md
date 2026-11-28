@@ -22,12 +22,12 @@ Lance um dia por vez, com a quantidade vendida de cada produto. O resumo pode se
 
 ### 3. Previsão
 
-A aba **Previsão** mostra o histórico semanal de até 52 semanas, a previsão das próximas 4 e o erro do método. O dono escolhe a **semana de referência** no topo e pode trocar o método:
+A aba **Previsão** mostra o histórico semanal de até 52 semanas, a previsão da próxima semana e o erro do método. O dono escolhe a **semana de referência** no topo e pode trocar o método:
 
 - **Automático:** testa média móvel, suavização exponencial e regressão; escolhe o menor MAE no backtest.
 - **Manual:** fixa o método e ajusta a janela da média móvel ou o alfa da suavização.
 
-Um produto selecionável aparece em um gráfico largo, com o histórico e a previsão. As tabelas mostram **todos os produtos**: erro (MAE/MAPE) e as próximas 4 semanas. O método escolhido também alimenta a aba Compras.
+Um produto selecionável aparece em um gráfico largo, com o histórico e a previsão. As tabelas mostram **todos os produtos**: erro (MAE/MAPE) e a próxima semana. O método escolhido também alimenta a aba Compras.
 
 ### 4. Compras
 
@@ -50,7 +50,7 @@ A **cobertura de segurança** fica na lista de compras: 1 dia por padrão, ajust
 - Menos de 4 semanas: sem previsão.
 - De 4 a 7 semanas: média móvel.
 - A partir de 8 semanas: backtest nas últimas 4 semanas e escolha automática pelo menor MAE.
-- Gráfico com até 52 semanas + 4 previstas, com um produto selecionável.
+- Gráfico com até 52 semanas + 1 prevista, com um produto selecionável.
 - A semana corrente entra no histórico com os dias já lançados; a previsão é revista quando ela fecha.
 - “Como o SAD prevê” e a tabela de erro mostram método, MAE, MAPE e backtest.
 
@@ -84,7 +84,7 @@ Abra:
 npm test
 ```
 
-**77 testes** com `node:test`, cobrindo estado/persistência, política de cobertura, migração do formato semanal, produtos, dias, série semanal, resumos por período, previsão, compra sugerida, segurança automática/manual e arredondamento. O smoke test manual com Playwright está documentado em [`docs/verificacao.md`](docs/verificacao.md) e cobre as quatro abas, o CRUD de produtos, o lançamento diário, os períodos, a previsão 52 + 4, a cobertura de segurança, o override manual, o exemplo/limpar, o backtest, a falha de gravação e o mobile em 360 px.
+**77 testes** com `node:test`, cobrindo estado/persistência, política de cobertura, migração do formato semanal, produtos, dias, série semanal, resumos por período, previsão, compra sugerida, segurança automática/manual e arredondamento. O smoke test manual com Playwright está documentado em [`docs/verificacao.md`](docs/verificacao.md) e cobre as quatro abas, o CRUD de produtos, o lançamento diário, os períodos, a previsão 52 + 1, a cobertura de segurança, o override manual, o exemplo/limpar, o backtest, a falha de gravação e o mobile em 360 px.
 
 ## Estrutura
 
