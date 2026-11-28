@@ -14,7 +14,7 @@
 - O mercadinho compra, estoca e vende. A rotina é semanal.
 - O erro aparece rápido: falta na prateleira, sobra no estoque ou capital parado.
 - A planilha registra o passado; não responde “quanto comprar agora?”.
-- As vendas são registradas por dia; a decisão de compra é semanal. O exemplo tem 10 produtos e 52 semanas de histórico diário, e prevê 4 semanas.
+- As vendas são registradas por dia; a decisão de compra é semanal. O exemplo tem 10 produtos e 52 semanas de histórico diário, e prevê a próxima semana.
 
 ## 3. Problema (45 s)
 
@@ -59,8 +59,8 @@
 ## 8. Demonstração (1 min 30 s)
 
 1. Abrir **Compras**: mostrar a lista, a cobertura de segurança (1 dia), o custo total e os produtos sem dados.
-2. Selecionar **Arroz**: abrir o gráfico 12 + 4 e “Como calculamos”.
-3. Ir para **Previsão**: mostrar a semana de referência, o gráfico de 52 + 4, a tabela de erro e as próximas 4 semanas. Trocar o método e o produto, depois voltar para o automático.
+2. Selecionar **Arroz**: abrir o gráfico 12 + 1 e “Como calculamos”.
+3. Ir para **Previsão**: mostrar a semana de referência, o gráfico de 52 + 1, a tabela de erro e a próxima semana. Trocar o método e o produto, depois voltar para o automático.
 4. Ir para **Vendas**: lançar o dia, alterar uma quantidade, salvar e alternar **Dia / Semana / Mês / Ano** no resumo.
 5. Voltar para **Compras**: mostrar a previsão e a compra recalculadas.
 6. Ir para **Produtos**: mostrar o cadastro, o exemplo e o “Limpar dados”.
@@ -68,7 +68,7 @@
 
 ## 9. Entrega e limites (50 s)
 
-- **Entrega:** 4 abas, previsão com 52 + 4, segurança automática com override manual, compra sugerida, exemplo rotulado, dados no navegador, 77 testes e deploy no GitHub Pages.
+- **Entrega:** 4 abas, previsão com 52 + 1, segurança automática com override manual, compra sugerida, exemplo rotulado, dados no navegador, 77 testes e deploy no GitHub Pages.
 - **Limites:** estoque manual; sem lead time, validade, orçamento, fornecedores, CSV ou multiusuário.
 - **Próximo passo:** validar com um mercadinho real e, depois, integrar ao caixa/ERP.
 - A versão frigorífico ficou preservada como legado no Git.
@@ -106,6 +106,6 @@ Para manter o MVP simples e não duplicar um PDV. O dono atualiza o estoque depo
 - [ ] App aberto em `http://localhost:8000` com o exemplo carregado.
 - [ ] Slides em `http://localhost:8000/slides.html` ou `slides.pdf`.
 - [ ] Abrir a aba Compras e deixar o Arroz selecionado.
-- [ ] Abrir a aba Previsão e conferir o gráfico de 52 + 4.
+- [ ] Abrir a aba Previsão e conferir o gráfico de 52 + 1.
 - [ ] Testar a demo uma vez: Previsão → método → Vendas → lançar o dia → alternar período → salvar → Compras.
 - [ ] Conferir o link do Pages no encerramento.

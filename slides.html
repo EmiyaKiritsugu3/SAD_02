@@ -712,7 +712,7 @@
         </div>
       </div>
       <div class="rodape"><span>Rotina semanal de um pequeno mercadinho.</span><span>O exemplo é ilustrativo; o dono usa os próprios dados.</span></div>
-      <div class="notas">Contexto: o mercadinho é pequeno, regional e tem uma rotina semanal. Os números são do conjunto de exemplo: 10 produtos, 52 semanas de vendas diárias e previsão de 4 semanas.</div>
+      <div class="notas">Contexto: o mercadinho é pequeno, regional e tem uma rotina semanal. Os números são do conjunto de exemplo: 10 produtos, 52 semanas de vendas diárias e previsão da próxima semana.</div>
     </section>
 
     <section class="slide" data-slide="2">
@@ -796,8 +796,8 @@
             <div class="aviso" style="margin-top: 14px;"><strong>Leitura:</strong> o erro está na tela. A decisão sabe o quanto está apostando — não é uma caixa-preta.</div>
           </div>
           <div>
-            <img class="shot" src="slides/img/app-grafico.png" alt="Aba Previsão do Mercadinho Seridó com histórico de 52 semanas e 4 semanas previstas">
-            <p class="shot-caption">Tela real: 52 semanas + 4 previstas, com método, MAE, MAPE e backtest na aba Previsão.</p>
+            <img class="shot" src="slides/img/app-grafico.png?v=20261128b" alt="Aba Previsão do Mercadinho Seridó com histórico de 52 semanas e a próxima semana prevista">
+            <p class="shot-caption">Tela real: 52 semanas + 1 prevista, com método, MAE, MAPE e backtest na aba Previsão.</p>
           </div>
         </div>
       </div>
@@ -848,7 +848,7 @@ custo      = sugestão × custo unitário</code>
       <div class="corpo">
         <h2>A decisão da semana em uma tela.</h2>
         <p class="subtitulo" style="max-width: 70ch;">Lista de compras sugerida, com previsão por produto, estoque e custo estimado. Tudo com os dados que o dono registrou.</p>
-        <img class="shot" src="slides/img/app-compras.png" alt="Tela de Compras do Mercadinho Seridó com a lista de compras sugerida" style="max-height: 58vh; width: auto; max-width: 100%; margin: 0 auto;">
+        <img class="shot" src="slides/img/app-compras.png?v=20261128b" alt="Tela de Compras do Mercadinho Seridó com a lista de compras sugerida" style="max-height: 58vh; width: auto; max-width: 100%; margin: 0 auto;">
       </div>
       <div class="rodape"><span><em>Demo ao vivo:</em> Compras → Previsão → Vendas → Produtos.</span><span>O dono vê a conta e o custo antes de comprar.</span></div>
       <div class="notas">Demonstração: abrir Compras, mostrar a lista, a cobertura de segurança (1 dia) e o custo total; ir para Previsão e trocar o método, a semana de referência e o produto do gráfico; seguir para Vendas e mostrar o lançamento do dia e os períodos; finalizar em Produtos com o cadastro e o exemplo/limpar.</div>
@@ -865,7 +865,7 @@ custo      = sugestão × custo unitário</code>
             <ul style="margin: 12px 0 0 18px; padding: 0; color: var(--ink-soft); font-size: clamp(0.78rem, 1.1vw, 0.92rem); line-height: 1.65;">
               <li>4 abas: Compras, Previsão, Vendas e Produtos.</li>
               <li>Vendas diárias com visão por dia/semana/mês/ano.</li>
-              <li>Previsão em 52 + 4, com método, erro e backtest na tela.</li>
+              <li>Previsão em 52 + 1, com método, erro e backtest na tela.</li>
               <li>Compra sugerida com segurança automática (1 dia) e override manual.</li>
               <li>Exemplo rotulado, dados no navegador.</li>
               <li>77 testes e deploy no GitHub Pages.</li>

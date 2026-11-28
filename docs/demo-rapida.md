@@ -37,10 +37,10 @@
 ### 2. Previsão — por que (1 min 30)
 
 - Abra **Previsão**.
-- Mostre o **gráfico único de 52 + 4** e o seletor de produto.
+- Mostre o **gráfico único de 52 + 1** e o seletor de produto.
 - Aponte o método **Automático** e a tabela de erro (MAE/MAPE).
 - Frase: “O método é escolhido pelo menor MAE; o erro fica na tela.”
-- Opcional: troque para **Arroz** e mostre as próximas 4 semanas.
+- Opcional: troque para **Arroz** e mostre a próxima semana.
 
 ### 3. Vendas — o dado (1 min)
 

@@ -28,11 +28,11 @@ Abra `http://localhost:8000` e limpe o `localStorage` para carregar o exemplo.
 1. **Compras:** a lista deve ter 10 produtos, o total deve ser **R$ 2.350,10** e o gráfico do Arroz deve aparecer. Na coluna **Segurança**, o Arroz deve mostrar **5,6 AUTO**.
    - **Cobertura:** confira **1 dia**; mude para **2** e o total deve ir para **R$ 2.733,16** (Arroz **11,2 AUTO**). Volte para **1**.
 2. **Backtest da compra:** abra “Como calculamos” e confira a tabela com 4 linhas (Semana, Previsto, Real) e a fórmula da segurança. No Arroz: segurança **5,6 (1 dia da previsão)**.
-3. **Previsão:** a aba deve mostrar a semana de referência (`23/11/2026`), **52 opções** de semana, um gráfico de **52 + 4** e o produto mais vendido selecionado (Pão francês).
+3. **Previsão:** a aba deve mostrar a semana de referência (`23/11/2026`), **52 opções** de semana, um gráfico de **52 + 1** e o produto mais vendido selecionado (Pão francês).
 4. **Método:** troque para **Média móvel**; o badge deve virar **Manual**, a tabela de erro deve mostrar “Média móvel (4 semanas)” e o método deve continuar valendo em Compras. Volte para **Automático**.
 5. **Produto do gráfico:** troque o produto no seletor; o histórico, a previsão e as métricas devem ser recalculados.
 6. **Semana de referência:** escolha uma semana mais antiga; o histórico e a previsão devem ser recalculados, sem mexer nos lançamentos de Vendas. A lista de Compras continua na última semana lançada.
-7. **Tabelas da Previsão:** a tabela de erro deve ter 10 produtos; a de próximas 4 semanas, 10 produtos e 4 colunas de datas.
+7. **Tabelas da Previsão:** a tabela de erro deve ter 10 produtos; a da próxima semana, 10 produtos e 1 coluna de data.
 8. **Filtro em Compras:** digite `cafe`; deve aparecer **Café 500 g**, com o badge **1 de 10**.
 9. **Seleção em Compras:** clique em Feijão; o foco deve ir para o título do gráfico e a linha deve ficar com `aria-selected="true"`.
 10. **Vendas (dia):** a data deve abrir em hoje, com os 10 produtos e os valores do exemplo.
@@ -55,7 +55,7 @@ Abra `http://localhost:8000` e limpe o `localStorage` para carregar o exemplo.
 
 1. Abra `http://localhost:8000/slides.html`.
 2. Devem existir **10 slides**; `→` avança e `←` volta.
-3. O slide de Previsão deve mostrar **52 + 4** e as métricas novas (Arroz MAE 2,8 / MAPE 6,7%; Leite MAE 4,8 / MAPE 7,5%).
+3. O slide de Previsão deve mostrar **52 + 1** e as métricas novas (Arroz MAE 2,8 / MAPE 6,7%; Leite MAE 4,8 / MAPE 7,5%).
 4. O slide da regra da compra deve mostrar a segurança automática e o exemplo do Arroz: **39,1 + 5,6 − 8 = 36,7 → 37 un → R$ 832,50**.
 5. O PDF `slides.pdf` deve ter 10 páginas e abrir com o mesmo conteúdo.
 6. O link do app no slide final deve apontar para `https://emiyakiritsugu3.github.io/SAD_02/`.
@@ -68,7 +68,7 @@ Abra `http://localhost:8000` e limpe o `localStorage` para carregar o exemplo.
 - Cobertura 2 dias → total **R$ 2.733,16**; Arroz **11,2 AUTO**.
 - Override manual do Arroz (4) → **36 un / R$ 810,00**; a cobertura continua valendo para os outros.
 - Vendas (exemplo em 28/11/2026) → Dia **R$ 621,90**, Semana **R$ 3.555,50**, Mês **R$ 14.496,90**, Ano **R$ 158.168,40**.
-- Previsão → 52 opções de semana, 1 gráfico de 52 + 4, 10 linhas na tabela de erro, 10 produtos × 4 semanas na tabela de próximas semanas.
+- Previsão → 52 opções de semana, 1 gráfico de 52 + 1, 10 linhas na tabela de erro, 10 produtos na tabela da próxima semana.
 - Salvar dia → previsão/compra recalculadas; `localStorage` v2 com 363 dias no exemplo em 28/11/2026.
 - Falha de `setItem` → banner persistente + toast de erro.
 - Nome de 60 caracteres → sem overflow em 360 px.
