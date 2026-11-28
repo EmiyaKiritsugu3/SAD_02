@@ -4,6 +4,8 @@
 **Status:** MVP aprovado para implementação
 **Substitui:** a versão frigorífico (SAD de abate/estoque), que permanece no histórico do Git.
 
+> **Atualização 2026-11-28:** na interface, o campo passou a ser chamado **estoque de segurança**; a chave interna `estoqueMinimo` foi mantida por compatibilidade. A regra vigente está na spec de Previsão.
+
 ## 1. Contexto e objetivo
 
 O dono de um mercadinho de bairro em Caicó/RN decide toda semana quanto comprar de cada produto. Hoje ele faz isso por memória ou caderno: compra demais e imobiliza capital/perde validade, ou compra de menos e perde venda.
@@ -20,7 +22,7 @@ O **Mercadinho Seridó** é uma camada de decisão semanal, não um PDV nem um E
 
 ### Dentro
 
-- Cadastro de produtos com nome, unidade, custo, preço, estoque atual e estoque mínimo. O custo é usado na estimativa da compra; o preço, na receita mensal. O estoque mínimo pode ser zero.
+- Cadastro de produtos com nome, unidade, custo, preço, estoque atual e estoque de segurança. O custo é usado na estimativa da compra; o preço, na receita mensal. O estoque de segurança pode ser zero.
 - Lançamento de vendas por semana, com uma linha por produto.
 - Resumo mensal de vendas e receita.
 - Previsão automática por produto (média móvel, suavização exponencial ou regressão).
@@ -47,7 +49,7 @@ O que ficou fora pode virar trabalho futuro; o MVP precisa ser simples e defens�
 
 - Cabeçalho: “Compra da semana” + data da semana prevista (semana seguinte à última venda registrada).
 - Resumo: número de produtos, custo total estimado e produtos sem dados suficientes.
-- Tabela: produto, unidade, previsão da próxima semana, estoque atual, estoque mínimo, quantidade sugerida e custo estimado.
+- Tabela: produto, unidade, previsão da próxima semana, estoque atual, estoque de segurança, quantidade sugerida e custo estimado.
 - Busca/filtro por nome.
 - Linhas sem previsão mostram “sem dados” e não entram no total.
 - Linhas com necessidade zero mostram “estoque cobre”.
@@ -69,8 +71,8 @@ O que ficou fora pode virar trabalho futuro; o MVP precisa ser simples e defens�
 
 ### 3.3 Produtos
 
-- Lista de produtos com nome, unidade, custo, preço, estoque atual e estoque mínimo.
-- Adicionar produto: nome, unidade (`un`, `kg`, `L`), custo, preço, estoque atual, estoque mínimo.
+- Lista de produtos com nome, unidade, custo, preço, estoque atual e estoque de segurança.
+- Adicionar produto: nome, unidade (`un`, `kg`, `L`), custo, preço, estoque atual, estoque de segurança.
 - Editar produto; o ID e o histórico de vendas são preservados.
 - Remover produto com confirmação; as vendas daquele produto são apagadas de todas as semanas. Ao remover, pelo menos um produto deve permanecer; “Limpar dados” pode deixar a lista vazia.
 - “Carregar exemplo” restaura o conjunto de exemplo; “Limpar dados” apaga produtos e vendas e volta ao estado vazio.
@@ -151,7 +153,7 @@ O que ficou fora pode virar trabalho futuro; o MVP precisa ser simples e defens�
 Para cada produto com previsão:
 
 ```text
-necessidade = max(0, previsão da próxima semana + estoque mínimo − estoque atual)
+necessidade = max(0, previsão da próxima semana + estoque de segurança − estoque atual)
 sugestão = unidade "un" ? ceil(necessidade) : arredondar(necessidade, 1)
 custo estimado = sugestão × custo unitário
 ```
@@ -210,7 +212,7 @@ Remover do MVP: `ahp.js`, `fornecedores.js`, `plano.js`, `estoque.js`, `csv.js`,
 - **produtos:** validação de campos, nome único, ID estável ao renomear, remoção do último produto, remoção com histórico.
 - **vendas:** normalização para segunda-feira, atualização da mesma semana, série com lacunas, agregação mensal, receita.
 - **previsao:** manter os testes atuais de média móvel, SES, regressão, backtest, `serieAte` e ausência de valores negativos.
-- **compras:** fórmula, arredondamento por unidade, estoque mínimo, estoque que cobre, produto sem previsão, custo total.
+- **compras:** fórmula, arredondamento por unidade, estoque de segurança, estoque que cobre, produto sem previsão, custo total.
 - **estado:** carga válida, carga corrompida, exemplo, limpar, marcar/desmarcar exemplo.
 - **smoke test (Playwright):** abrir o exemplo, ver a lista de compras, cadastrar um produto, lançar uma semana, conferir a atualização da previsão/compra, alternar o resumo mensal e verificar o mobile sem overflow.
 

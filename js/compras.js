@@ -1,4 +1,4 @@
-// Compra sugerida: previsão + estoque mínimo - estoque atual.
+// Compra sugerida: previsão + estoque de segurança - estoque atual.
 const Compras = (() => {
   function arredondar(quantidade, unidade) {
     const valor = Math.max(0, Number(quantidade) || 0);
@@ -10,7 +10,9 @@ const Compras = (() => {
     return Number.isInteger(numero) && numero >= 1 && numero <= 7 ? numero : 1;
   }
 
-  function minimo(produto, previsao, diasCobertura = 1) {
+  // A chave `estoqueMinimo` do produto é mantida para compatibilidade com o estado v2;
+  // na interface, o conceito é "estoque de segurança".
+  function seguranca(produto, previsao, diasCobertura = 1) {
     const manual = Math.max(0, Number(produto?.estoqueMinimo) || 0);
     if (manual > 0) return { valor: manual, manual: true };
     const prevista = Math.max(0, Number(previsao) || 0);
@@ -20,20 +22,20 @@ const Compras = (() => {
   function sugerir(produto, previsao, diasCobertura = 1) {
     if (previsao === null || previsao === undefined || !Number.isFinite(Number(previsao))) {
       return {
-        previsao: null, minimo: 0, minimoManual: false,
+        previsao: null, seguranca: 0, segurancaManual: false,
         necessidade: 0, sugestao: null, custo: 0, semDados: true,
       };
     }
     const prevista = Math.max(0, Number(previsao));
     const estoque = Math.max(0, Number(produto.estoqueAtual) || 0);
-    const minimoCalculado = minimo(produto, prevista, diasCobertura);
+    const segurancaCalculada = seguranca(produto, prevista, diasCobertura);
     const custoUnitario = Math.max(0, Number(produto.custo) || 0);
-    const necessidade = Math.max(0, prevista + minimoCalculado.valor - estoque);
+    const necessidade = Math.max(0, prevista + segurancaCalculada.valor - estoque);
     const sugestao = arredondar(necessidade, produto.unidade);
     return {
       previsao: prevista,
-      minimo: minimoCalculado.valor,
-      minimoManual: minimoCalculado.manual,
+      seguranca: segurancaCalculada.valor,
+      segurancaManual: segurancaCalculada.manual,
       necessidade,
       sugestao,
       custo: sugestao * custoUnitario,
@@ -56,7 +58,7 @@ const Compras = (() => {
     return (itens ?? []).filter((item) => item.semDados).length;
   }
 
-  return { arredondar, minimo, sugerir, lista, total, semDados };
+  return { arredondar, seguranca, sugerir, lista, total, semDados };
 })();
 
 if (typeof module !== "undefined" && module.exports) module.exports = Compras;

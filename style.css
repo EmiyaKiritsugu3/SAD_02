@@ -305,8 +305,8 @@ tbody tr:last-child td { border-bottom: none; }
 .sem-dados { color: var(--muted); font-style: italic; }
 .estoque-cobre { color: var(--ok); font-weight: 650; }
 .previsao-valor { font-weight: 700; }
-.minimo-valor { font-weight: 650; }
-.minimo-origem {
+.seguranca-valor { font-weight: 650; }
+.seguranca-origem {
   color: var(--muted);
   font-size: 0.68rem;
   font-weight: 500;
