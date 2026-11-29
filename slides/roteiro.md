@@ -33,7 +33,7 @@
 ## 5. Arquitetura SAD (50 s)
 
 - **Dados:** produtos, vendas diárias, estoque atual e estoque de segurança.
-- **Modelos:** média móvel, suavização exponencial, regressão e backtest.
+- **Modelos:** média móvel, suavização exponencial, tendência linear (regressão) e backtest.
 - **Conhecimento:** unidade de medida, cobertura de segurança e regra de compra.
 - **Interface:** Compras, Previsão, Vendas e Produtos.
 - “O SAD não substitui o caixa/ERP: consome os dados e devolve decisão.”

@@ -6,6 +6,8 @@
 
 > **Atualização 2026-11-28:** na interface, o campo passou a ser chamado **estoque de segurança**; a chave interna `estoqueMinimo` foi mantida por compatibilidade. A previsão passou a ser da **próxima semana** (52 + 1); o backtest continua de 4 semanas. A regra vigente está na spec de Previsão. DAM/EPAM são os nomes da disciplina para MAE/MAPE.
 
+> **Documento histórico:** este design é de 2026-11-27. O estado atual tem quatro abas, vendas diárias e previsão 52 + 1; a regra vigente está nas specs de Vendas diárias e Previsão.
+
 ## 1. Contexto e objetivo
 
 O dono de um mercadinho de bairro em Caicó/RN decide toda semana quanto comprar de cada produto. Hoje ele faz isso por memória ou caderno: compra demais e imobiliza capital/perde validade, ou compra de menos e perde venda.
@@ -25,9 +27,9 @@ O **Mercadinho Seridó** é uma camada de decisão semanal, não um PDV nem um E
 - Cadastro de produtos com nome, unidade, custo, preço, estoque atual e estoque de segurança. O custo é usado na estimativa da compra; o preço, na receita mensal. O estoque de segurança pode ser zero.
 - Lançamento de vendas por semana, com uma linha por produto.
 - Resumo mensal de vendas e receita.
-- Previsão automática por produto (média móvel, suavização exponencial ou regressão).
+- Previsão automática por produto (média móvel, suavização exponencial e tendência linear).
 - Lista de compras sugerida para a semana seguinte.
-- Gráfico de 12 semanas + 4 previstas por produto.
+- Gráfico de 12 semanas + 1 prevista por produto.
 - Dados de exemplo rotulados, `localStorage`, carregar exemplo e limpar dados.
 - Três abas: **Compras**, **Vendas**, **Produtos**.
 - Slides, README e deploy no GitHub Pages.
@@ -53,7 +55,7 @@ O que ficou fora pode virar trabalho futuro; o MVP precisa ser simples e defens�
 - Busca/filtro por nome.
 - Linhas sem previsão mostram “sem dados” e não entram no total.
 - Linhas com necessidade zero mostram “estoque cobre”.
-- Ao selecionar um produto, exibe o gráfico 12 + 4 e o bloco recolhido “Como calculamos” (método, DAM/EPAM, fórmula da compra).
+- Ao selecionar um produto, exibe o gráfico 12 + 1 e o bloco recolhido “Como calculamos” (método, DAM/EPAM, fórmula da compra).
 - Rodapé: custo total estimado da compra.
 - Estado vazio: “Cadastre produtos e vendas para ver a compra sugerida”, com atalhos para Vendas e Produtos.
 - Aviso se a última venda estiver há mais de 2 semanas: a compra é para a semana seguinte à última venda registrada, não para a semana corrente.
@@ -143,8 +145,8 @@ O que ficou fora pode virar trabalho futuro; o MVP precisa ser simples e defens�
 - Menos de 4 semanas: sem previsão.
 - De 4 a 7 semanas: média móvel das semanas disponíveis.
 - A partir de 8 semanas: backtest nas últimas 4 semanas e escolha automática do menor DAM.
-- Horizonte de 4 semanas.
-- O gráfico mostra as últimas 12 semanas registradas + as 4 previstas (ou todas as disponíveis, se houver menos de 12), com o eixo Y começando em zero.
+- Horizonte de 1 semana (a próxima); o backtest usa 4 semanas.
+- O gráfico da aba Previsão mostra até 52 semanas registradas + a próxima prevista (ou todas as disponíveis, se houver menos de 52), com o eixo Y começando em zero.
 - “Como calculamos” mostra método, janela/alfa, DAM, EPAM e os valores do backtest.
 - A previsão é sempre para a semana seguinte à última semana registrada.
 
@@ -167,7 +169,7 @@ custo estimado = sugestão × custo unitário
 ## 6. Dados de exemplo
 
 - 10 produtos de mercadinho, incluindo itens em `un` e em `kg`.
-- 12 semanas de vendas, terminando na última segunda-feira completa antes da data atual.
+- 52 semanas de vendas, com a semana corrente até a data atual.
 - Valores determinísticos, com sazonalidade leve e ruído fixo; rotulados como “dados de exemplo”.
 - Produtos sugeridos: arroz 5 kg, feijão 1 kg, macarrão 500 g, açúcar 1 kg, café 500 g, óleo 900 ml, leite 1 L, pão, ovos (dúzia) e banana (kg).
 - O exemplo existe para a demonstração; qualquer edição remove o selo de exemplo.
@@ -183,7 +185,7 @@ js/
   vendas.js      # normalização de semana, série, agregação mensal
   previsao.js    # modelos e backtest (reaproveitado)
   compras.js     # necessidade, arredondamento, custo, totais
-  charts.js      # gráfico de linha 12 + 4 (reaproveitado)
+  charts.js      # gráficos de linha (12 + 1 em Compras; 52 + 1 em Previsão)
   app.js         # renderização e eventos das 3 abas
 test/
   produtos.test.js
@@ -211,7 +213,7 @@ Remover do MVP: `ahp.js`, `fornecedores.js`, `plano.js`, `estoque.js`, `csv.js`,
 
 - **produtos:** validação de campos, nome único, ID estável ao renomear, remoção do último produto, remoção com histórico.
 - **vendas:** normalização para segunda-feira, atualização da mesma semana, série com lacunas, agregação mensal, receita.
-- **previsao:** manter os testes atuais de média móvel, SES, regressão, backtest, `serieAte` e ausência de valores negativos.
+- **previsao:** manter os testes atuais de média móvel, SES, tendência linear, backtest, `serieAte` e ausência de valores negativos.
 - **compras:** fórmula, arredondamento por unidade, estoque de segurança, estoque que cobre, produto sem previsão, custo total.
 - **estado:** carga válida, carga corrompida, exemplo, limpar, marcar/desmarcar exemplo.
 - **smoke test (Playwright):** abrir o exemplo, ver a lista de compras, cadastrar um produto, lançar uma semana, conferir a atualização da previsão/compra, alternar o resumo mensal e verificar o mobile sem overflow.
@@ -238,7 +240,7 @@ Meta: 25–30 testes passando.
 
 1. O dono cadastra produtos e lança vendas semanais sem instrução técnica.
 2. A tela Compras mostra uma sugestão por produto, com quantidade e custo estimado.
-3. O gráfico mostra 12 semanas + 4 previstas e o “Como calculamos” explica o método.
+3. O gráfico mostra 12 semanas + 1 prevista em Compras e 52 + 1 em Previsão; o “Como calculamos” explica o método.
 4. O resumo mensal soma as semanas e mostra receita.
 5. O app funciona em 360 px e 1366 px, sem overflow e sem erros de console.
 6. Os testes passam e o site publicado abre com o exemplo.
