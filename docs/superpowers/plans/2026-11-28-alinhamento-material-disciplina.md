@@ -57,7 +57,7 @@ Inserir depois de “Modelos”:
 ### Glossário de erro
 
 - **DAM (desvio absoluto médio)** = MAE (*mean absolute error*): média de `|previsto − real|`.
-- **EPAM (erro percentual absoluto médio)** = MAPE (*mean absolute percentage error*): média de `|previsto − real| / real`, em %.
+- **EPAM (erro percentual absoluto médio)** = MAPE (*mean absolute percentage error*): média de `|previsto − real| / real`, em %. Semanas com venda real zero são ignoradas; se todas forem zero, o EPAM fica “—”.
 - **EQM/REQM** = MSE/RMSE; não usados no MVP.
 - **Backtest:** as últimas 4 semanas são separadas, o modelo treina antes delas e prevê; DAM/EPAM medem o erro, não são intervalo de previsão.
 ```
@@ -107,8 +107,9 @@ regressao: "Regressão linear"                         -> "Tendência linear (re
 "MAPE:" (métricas do card e detalhes)                 -> "EPAM:"
 "MAE e MAPE" (descrição da tabela)                    -> "DAM e EPAM"
 "MAE é o erro médio absoluto; MAPE, o erro percentual médio." -> "DAM é o erro médio absoluto (MAE); EPAM, o erro percentual médio (MAPE)."
+caption "Quanto menor, melhor. O automático escolhe o menor MAE por produto." -> "Quanto menor, melhor. O automático escolhe o menor DAM por produto. DAM/EPAM não são intervalo de previsão."
 <th class="num">MAE</th><th class="num">MAPE</th>    -> <th class="num">DAM</th><th class="num">EPAM</th>
-"menor MAE" (nota/caption)                            -> "menor DAM"
+"menor MAE" (todas as 3 ocorrências: nota do método, caption da tabela e lista “Como o SAD prevê”) -> "menor DAM"
 "Regressão linear:" (lista “Como o SAD prevê”)        -> "Tendência linear (regressão):"
 ```
 
@@ -173,7 +174,7 @@ No `slides.html`, slide `data-slide="5"`:
 "MAE 2,8 un" / "MAE 4,8 un"                -> "DAM 2,8 un" / "DAM 4,8 un"
 "MAPE 6,7%" / "MAPE 7,5%"                  -> "EPAM 6,7%" / "EPAM 7,5%"
 caption "MAE, MAPE"                        -> "DAM, EPAM"
-rodapé "MAE e MAPE calculados..."          -> "DAM e EPAM calculados..."
+rodapé "MAE e MAPE calculados..."          -> "DAM e EPAM calculados no backtest de 4 semanas; não são intervalo de previsão."
 notas "MAE/MAPE"                            -> "DAM/EPAM"
 src="...app-grafico.png?v=20261128b"        -> "?v=20261128c"
 ```
@@ -188,7 +189,7 @@ Adicionar à lista “Limites e próximos passos”:
 
 - [ ] **Step 3: Re-renderizar deck e PDF**
 
-Re-renderizar `deck-06.png` (slide 5) e `deck-09.png` (slide 8) em 1440×900, com `?captura#6` e `?captura#9` (o hash precisa ser só o número). Remontar `slides.pdf` com PIL em 96 dpi.
+Re-renderizar `deck-06.png` (slide 5) e `deck-09.png` (slide 8) em 1440×900, com `?captura#6` e `?captura#9` (o hash precisa ser só o número). Se “Tendência linear (regressão)” quebrar o layout da lista, use “Tendência linear” no slide; o app mantém o rótulo completo. Se o card de limites estourar com o AHP, use “Sem AHP (decisão single-criterion)” em uma linha ou mova para as notas. Remontar `slides.pdf` com PIL em 96 dpi.
 
 Run: `pdfinfo slides.pdf | grep Pages`
 Expected: `Pages: 10`.
@@ -222,8 +223,8 @@ git commit -m "docs: alinha slides e PDF a DAM/EPAM e ao escopo do MVP"
 
 - [ ] **Step 1: Atualizar README**
 
-- Trocar “menor MAE” por “menor DAM”, “MAE/MAPE” por “DAM/EPAM” e “MAE, MAPE” por “DAM, EPAM”.
-- Trocar “Regressão linear” por “Tendência linear (regressão)” na seção de modelos.
+- Trocar **todas** as ocorrências de “menor MAE” (2 no README), “MAE/MAPE” e “MAE, MAPE” por “menor DAM”, “DAM/EPAM” e “DAM, EPAM”.
+- Trocar “Regressão linear” / “regressão linear” (case-insensitive) por “Tendência linear (regressão)” na seção de modelos.
 - Acrescentar: “DAM/EPAM não são intervalo de previsão; intervalos (`Se`/`t`) ficam fora do MVP.”
 - Acrescentar: “No automático, janela 4 e alfa 0,3; o manual permite 1–12 e 0,05–0,95.”
 - Acrescentar em limitações: “Sem AHP: decisão single-criterion.”
@@ -237,11 +238,11 @@ git commit -m "docs: alinha slides e PDF a DAM/EPAM e ao escopo do MVP"
 - [ ] **Step 3: Atualizar as specs**
 
 - Na spec de Previsão: “MAE” -> “DAM”, “MAPE” -> “EPAM”; acrescentar a nota de intervalo e o `k=4/α=0,3`.
-- Na spec original: a nota de atualização já existe; acrescentar “DAM/EPAM = MAE/MAPE” e a regressão como tendência.
+- Na spec original, substituir as quatro ocorrências atuais: “MAE/MAPE” (linha 56) -> “DAM/EPAM”; “regressão linear” (linha 142) -> “tendência linear (regressão)”; “menor MAE” (linha 145) -> “menor DAM”; “MAE, MAPE” (linha 148) -> “DAM, EPAM”. A nota de atualização no topo já existe; acrescentar apenas “DAM/EPAM = MAE/MAPE”.
 
 - [ ] **Step 4: Verificar**
 
-Run: `grep -RniE "MAE|MAPE|Regressão linear" README.md docs/verificacao.md docs/demo-rapida.md docs/superpowers/specs/2026-11-27-mercadinho-previsao-legado-design.md`
+Run: `grep -RniE "MAE|MAPE|Regressão linear" README.md docs/verificacao.md docs/demo-rapida.md docs/superpowers/specs/2026-11-27-mercadinho-previsao-legado-design.md docs/superpowers/specs/2026-11-27-mercadinho-serido-design.md`
 Expected: MAE/MAPE aparecem apenas no mapeamento “DAM = MAE” / “EPAM = MAPE”; nenhum rótulo isolado.
 
 - [ ] **Step 5: Commit**
@@ -278,6 +279,9 @@ Em “Perguntas prováveis”:
 **“O 2,8 é uma faixa de ±2,8?”**
 Não. DAM é o erro médio absoluto do backtest; não é intervalo de previsão. O material trata intervalo à parte (`Se`/`t`, na regressão); intervalos ficam fora do MVP.
 
+**“O backtest é rolling?”**
+Não. Ele segura as últimas 4 semanas e prevê as 4 a partir de um corte; a previsão exibida é a próxima semana. Um backtest rolling de 1 passo (treinar até `t`, prever `t+1`, repetir) é a evolução P1.
+
 **“Por que janela 4 e alfa 0,3?”**
 São os parâmetros fixos do automático; o manual permite janela 1–12 e alfa 0,05–0,95. O material sugere testar vários `k`; o modo manual permite, o automático fixa 4 para simplificar.
 
@@ -285,7 +289,7 @@ São os parâmetros fixos do automático; o manual permite janela 1–12 e alfa 
 O material lista as quatro medidas; o app usa DAM/EPAM. DAM está na unidade do produto e é fácil comparar com a segurança; EQM/REQM penalizam mais os erros grandes e podem entrar como evolução.
 
 **“Por que não AHP?”**
-A decisão é single-criterion: quanto comprar de cada produto. AHP é para escolha multicritério (ex.: fornecedores); aqui seria artificial.
+No legado, o AHP escolhia fornecedor (multicritério). Aqui a decisão é single-criterion: quanto comprar de cada produto; AHP seria artificial.
 
 **“Que regressão é essa?”**
 É uma tendência linear no tempo (uma variável: semana), da parte de séries temporais; não é a regressão causal com variáveis independentes da aula 11.
