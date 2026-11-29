@@ -107,7 +107,13 @@ Para manter o MVP simples e não duplicar um PDV. O dono atualiza o estoque depo
 Não. DAM é o erro médio absoluto do backtest; não é intervalo de previsão. O material trata intervalo à parte (`Se`/`t`, na regressão); intervalos ficam fora do MVP.
 
 **“O backtest é rolling?”**
-Não. Ele segura as últimas 4 semanas e prevê as 4 a partir de um corte; a previsão exibida é a próxima semana. Um backtest rolling de 1 passo (treinar até `t`, prever `t+1`, repetir) é a evolução P1.
+Não. Ele segura as últimas 4 semanas e prevê as 4 a partir de um corte; a previsão exibida é a próxima semana. O DAM/EPAM mostrado vem desse teste de 4 passos; um backtest rolling de 1 passo (treinar até `t`, prever `t+1`, repetir) é a evolução P1.
+
+**“O app prevê 4 semanas?”**
+Não. A previsão exibida é a próxima semana; o backtest de 4 semanas é um teste conservador. O DAM/EPAM mostrado vem desse teste de 4 passos; o rolling 1-passo é a evolução P1.
+
+**“4 semanas à frente é realista?”**
+Como planejamento mensal, sim, com ressalvas. Para a decisão de compra semanal, não é o horizonte do MVP: o erro cresce, o app não calcula intervalo e a decisão é semanal. Com 52 semanas e modelos simples, 4 semanas seria otimista.
 
 **“Por que janela 4 e alfa 0,3?”**
 São os parâmetros fixos do automático; o manual permite janela 1–12 e alfa 0,05–0,95. O material sugere testar vários `k`; o modo manual permite, o automático fixa 4 para simplificar.
