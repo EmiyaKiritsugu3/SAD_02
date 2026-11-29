@@ -56,9 +56,10 @@ Abra `http://localhost:8000` e limpe o `localStorage` para carregar o exemplo.
 1. Abra `http://localhost:8000/slides.html`.
 2. Devem existir **10 slides**; `→` avança e `←` volta.
 3. O slide de Previsão deve mostrar **52 + 1** e as métricas novas (Arroz DAM 2,8 / EPAM 6,7%; Leite DAM 4,8 / EPAM 7,5%). O rodapé deve dizer que DAM/EPAM não são intervalo de previsão.
-4. O slide da regra da compra deve mostrar a segurança automática e o exemplo do Arroz: **39,1 + 5,6 − 8 = 36,7 → 37 un → R$ 832,50**.
-5. O PDF `slides.pdf` deve ter 10 páginas e abrir com o mesmo conteúdo.
-6. O link do app no slide final deve apontar para `https://emiyakiritsugu3.github.io/SAD_02/`.
+4. O slide de Contexto deve mostrar **10 produtos**, **52 semanas** e **1 semana prevista** — não “4 semanas previstas”.
+5. O slide da regra da compra deve mostrar a segurança automática e o exemplo do Arroz: **39,1 + 5,6 − 8 = 36,7 → 37 un → R$ 832,50**.
+6. O PDF `slides.pdf` deve ter 10 páginas e abrir com o mesmo conteúdo.
+7. O link do app no slide final deve apontar para `https://emiyakiritsugu3.github.io/SAD_02/`.
 
 ## Última execução
 
