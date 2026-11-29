@@ -74,4 +74,9 @@
 - **Por que semanal?** É a rotina de compra do mercadinho; o dia é a fonte, a semana é a decisão.
 - **Por que 1 dia de segurança?** É uma política explícita e ajustável (1–7 dias); não é uma garantia. Para lead time, 2–3 dias podem ser mais prudentes.
 - **O que é DAM (MAE)?** Desvio absoluto médio = erro médio absoluto: a média de `|previsto − real|` no backtest de 4 semanas. Não é intervalo de previsão.
+- **O backtest é rolling?** Não: ele segura as últimas 4 semanas e prevê as 4 a partir de um corte; a previsão exibida é a próxima semana. Rolling de 1 passo é evolução P1.
+- **Por que janela 4 e alfa 0,3?** São fixos no automático; o manual permite janela 1–12 e alfa 0,05–0,95. O material sugere testar vários `k`; o manual cobre isso.
+- **E EQM/REQM?** O app usa DAM/EPAM; EQM/REQM penalizam mais os erros grandes e ficam como evolução.
+- **Por que não AHP?** No legado, o AHP escolhia fornecedor (multicritério). Aqui a decisão é single-criterion: quanto comprar de cada produto.
+- **Que regressão é essa?** Tendência linear no tempo (uma variável: semana); não é a regressão causal da aula 11.
 - **É um PDV/ERP?** Não; é uma camada de decisão. O caixa/ERP continua separado.
