@@ -54,6 +54,15 @@ A **cobertura de segurança** fica na lista de compras: 1 dia por padrão, ajust
 - A semana corrente entra no histórico com os dias já lançados; a previsão é revista quando ela fecha.
 - “Como o SAD prevê” e a tabela de erro mostram método, MAE, MAPE e backtest.
 
+### Glossário de erro
+
+- **DAM (desvio absoluto médio)** = MAE (*mean absolute error*): média de `|previsto − real|`.
+- **EPAM (erro percentual absoluto médio)** = MAPE (*mean absolute percentage error*): média de `|previsto − real| / real`, em %. Semanas com venda real zero são ignoradas; se todas forem zero, o EPAM fica “—”.
+- **EQM/REQM** = MSE/RMSE; não usados no MVP.
+- **Backtest:** as últimas 4 semanas são separadas, o modelo treina antes delas e prevê; DAM/EPAM medem o erro, não são intervalo de previsão.
+
+Referências do alinhamento: `Sries_Temporais.pdf` (“Medindo acurácia”, “Médias móveis”); `11_-_SAD_-_Analise_de_regressao.pptx.pdf` (“O erro padrão”, “Um intervalo de previsão aproximado/exato”); bibliografia de Turban e Sprague & Watson (`Semana_01`/`Semana_02`); AHP (`Semana_09`).
+
 ## Dados de exemplo
 
 Na primeira abertura, o app carrega 10 produtos e as últimas 52 semanas de vendas diárias ilustrativas (até hoje; a semana corrente vai até a data atual), marcadas como **dados de exemplo**. Os produtos do exemplo usam **estoque de segurança 0 (automático, 1 dia da previsão)**. Em **Produtos** é possível:
