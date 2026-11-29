@@ -78,7 +78,7 @@ const App = (() => {
     return {
       mediaMovel: "Média móvel",
       ses: "Suavização exponencial",
-      regressao: "Regressão linear",
+      regressao: "Tendência linear (regressão)",
     }[metodo] || metodo || "—";
   }
 
@@ -374,8 +374,8 @@ const App = (() => {
         ${grafico}
         ${temPrevisao ? `<div class="metricas">
           <span>Método: <strong>${esc(metodoDetalhe(dados.prev))}</strong></span>
-          <span>MAE: <strong>${fmtQtd(mae)} ${esc(produto.unidade)}</strong></span>
-          <span>MAPE: <strong>${fmtPct(mape)}</strong></span>
+          <span>DAM: <strong>${fmtQtd(mae)} ${esc(produto.unidade)}</strong></span>
+          <span>EPAM: <strong>${fmtPct(mape)}</strong></span>
         </div>` : ""}
         <p class="nota">${esc(backtest)}</p>
       </section>`;
@@ -403,10 +403,10 @@ const App = (() => {
     const ultimaSemana = semanas.at(-1);
     const referenciaAnterior = Boolean(referencia && ultimaSemana && referencia < ultimaSemana);
     const opcoesMetodo = [
-      ["auto", "Automático (menor MAE)"],
+      ["auto", "Automático (menor DAM)"],
       ["mediaMovel", "Média móvel"],
       ["ses", "Suavização exponencial"],
-      ["regressao", "Regressão linear"],
+      ["regressao", "Tendência linear (regressão)"],
     ].map(([valor, rotulo]) => `<option value="${valor}" ${state.metodo === valor ? "selected" : ""}>${rotulo}</option>`).join("");
 
     const controles = `
@@ -414,7 +414,7 @@ const App = (() => {
         <div class="card-head">
           <div>
             <h2 id="titulo-metodo">Método de previsão</h2>
-            <p>Escolha o método ou deixe o automático decidir pelo menor MAE no backtest.</p>
+            <p>Escolha o método ou deixe o automático decidir pelo menor DAM no backtest.</p>
           </div>
           <span class="badge ${state.metodo === "auto" ? "ok" : ""}">${state.metodo === "auto" ? "Automático" : "Manual"}</span>
         </div>
@@ -429,7 +429,8 @@ const App = (() => {
             <input type="number" data-campo="alfa" min="0.05" max="0.95" step="0.05" value="${state.parametros.alfa}" ${state.metodo === "auto" ? "disabled" : ""}>
           </label>
         </div>
-        <p class="nota">A semana de referência no topo corta o histórico. O backtest treina antes das últimas 4 semanas e compara com o realizado. MAE é o erro médio absoluto; MAPE, o erro percentual médio. O método escolhido também alimenta a aba Compras. A escolha vale para esta sessão; no modo manual, o método é aplicado mesmo com pouco histórico e o backtest usa as semanas disponíveis.</p>
+        <p class="nota">A semana de referência no topo corta o histórico. O backtest treina antes das últimas 4 semanas e compara com o realizado. DAM é o erro médio absoluto (MAE); EPAM, o erro percentual médio (MAPE). O método escolhido também alimenta a aba Compras. A escolha vale para esta sessão; no modo manual, o método é aplicado mesmo com pouco histórico e o backtest usa as semanas disponíveis.</p>
+        <p class="nota">No automático, a janela é 4 e o alfa é 0,3; para ajustar, escolha um método manual.</p>
       </section>`;
 
     const produto = Produtos.porId(state.produtos, state.produtoPrevisao) || state.produtos[0];
@@ -467,13 +468,13 @@ const App = (() => {
         <div class="card-head">
           <div>
             <h2 id="titulo-metricas" tabindex="-1">Erro de previsão por produto</h2>
-            <p>MAE e MAPE do método escolhido para cada produto, no backtest de 4 semanas.</p>
+            <p>DAM e EPAM do método escolhido para cada produto, no backtest de 4 semanas.</p>
           </div>
         </div>
         <div class="tabela-wrap">
           <table>
-            <caption>Quanto menor, melhor. O automático escolhe o menor MAE por produto.</caption>
-            <thead><tr><th>Produto</th><th>Método</th><th class="num">MAE</th><th class="num">MAPE</th></tr></thead>
+            <caption>Quanto menor, melhor. O automático escolhe o menor DAM por produto. DAM/EPAM não são intervalo de previsão.</caption>
+            <thead><tr><th>Produto</th><th>Método</th><th class="num">DAM</th><th class="num">EPAM</th></tr></thead>
             <tbody>${linhasMetricas}</tbody>
           </table>
         </div>
@@ -504,8 +505,8 @@ const App = (() => {
         <ul class="lista-explicacao">
           <li><strong>Média móvel:</strong> média das últimas N semanas; reage rápido a mudanças, mas ignora tendência.</li>
           <li><strong>Suavização exponencial:</strong> dá mais peso às semanas recentes; o alfa controla a velocidade de reação.</li>
-          <li><strong>Regressão linear:</strong> ajusta uma tendência aos dados; funciona melhor quando a demanda cresce ou cai de forma constante.</li>
-          <li><strong>Automático:</strong> testa os três métodos nas últimas 4 semanas e escolhe o de menor MAE.</li>
+          <li><strong>Tendência linear (regressão):</strong> ajusta uma tendência aos dados; funciona melhor quando a demanda cresce ou cai de forma constante.</li>
+          <li><strong>Automático:</strong> testa os três métodos nas últimas 4 semanas e escolhe o de menor DAM.</li>
           <li><strong>Semana de referência:</strong> corta o histórico no ponto escolhido; a previsão é da semana seguinte.</li>
           <li><strong>Semana corrente:</strong> se ainda não terminou, entra no histórico com os dias já lançados; a previsão é revista quando a semana fecha.</li>
           <li><strong>Limite:</strong> o histórico é ilustrativo. Lance as vendas diárias para usar os dados reais do mercadinho.</li>
@@ -676,11 +677,12 @@ const App = (() => {
           <summary>Como calculamos</summary>
           <p><strong>Método:</strong> ${esc(metodoDetalhe(prev))}. O histórico é cortado na última semana lançada; a previsão é para a semana seguinte. O método pode ser trocado na aba Previsão.</p>
           <div class="metricas">
-            <span>MAE: <strong>${mae == null ? "—" : `${fmtQtd(mae)} ${esc(produto.unidade)}`}</strong></span>
-            <span>MAPE: <strong>${mape == null ? "—" : `${(mape * 100).toFixed(1).replace(".", ",")}%`}</strong></span>
+            <span>DAM: <strong>${mae == null ? "—" : `${fmtQtd(mae)} ${esc(produto.unidade)}`}</strong></span>
+            <span>EPAM: <strong>${mape == null ? "—" : `${(mape * 100).toFixed(1).replace(".", ",")}%`}</strong></span>
           </div>
           <p><strong>Backtest:</strong> últimas ${reais.length} semanas.</p>
           ${backtest}
+          <p class="nota">DAM/EPAM medem o erro médio; não são intervalo de previsão.</p>
           <code class="formula">compra = max(0, previsão + segurança − estoque)
 previsão = ${fmtQtd(dados.previsao)} ${esc(produto.unidade)}
 estoque = ${fmtQtd(produto.estoqueAtual)} ${esc(produto.unidade)}

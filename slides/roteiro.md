@@ -40,11 +40,11 @@
 
 ## 6. Previsão (1 min)
 
-- Três métodos: média móvel, suavização exponencial e regressão.
+- Três métodos: média móvel, suavização exponencial e tendência linear (regressão).
 - Menos de 4 semanas: sem previsão.
 - De 4 a 7 semanas: média móvel.
-- A partir de 8 semanas: backtest nas últimas 4 semanas e escolha automática pelo menor MAE.
-- Exemplo: arroz com MAE 2,8 unidade e MAPE 6,7%; leite com MAE 4,8 e MAPE 7,5%.
+- A partir de 8 semanas: backtest nas últimas 4 semanas e escolha automática pelo menor DAM.
+- Exemplo: arroz com DAM 2,8 unidade e EPAM 6,7%; leite com DAM 4,8 e EPAM 7,5%.
 - “O erro está na tela, na aba Previsão. Não é caixa-preta.”
 
 ## 7. Regra da compra (1 min 10 s)
@@ -99,6 +99,27 @@ O conjunto inicial de 10 produtos, 52 semanas e estoques de segurança automáti
 
 **“Por que o estoque é manual?”**
 Para manter o MVP simples e não duplicar um PDV. O dono atualiza o estoque depois de comprar/vender; a recomendação usa esse número.
+
+**“DAM ou MAE?”**
+É a mesma coisa: DAM é o nome em português (desvio absoluto médio); MAE é o nome em inglês.
+
+**“O 2,8 é uma faixa de ±2,8?”**
+Não. DAM é o erro médio absoluto do backtest; não é intervalo de previsão. O material trata intervalo à parte (`Se`/`t`, na regressão); intervalos ficam fora do MVP.
+
+**“O backtest é rolling?”**
+Não. Ele segura as últimas 4 semanas e prevê as 4 a partir de um corte; a previsão exibida é a próxima semana. Um backtest rolling de 1 passo (treinar até `t`, prever `t+1`, repetir) é a evolução P1.
+
+**“Por que janela 4 e alfa 0,3?”**
+São os parâmetros fixos do automático; o manual permite janela 1–12 e alfa 0,05–0,95. O material sugere testar vários `k`; o modo manual permite, o automático fixa 4 para simplificar.
+
+**“E EQM/REQM?”**
+O material lista as quatro medidas; o app usa DAM/EPAM. DAM está na unidade do produto e é fácil comparar com a segurança; EQM/REQM penalizam mais os erros grandes e podem entrar como evolução.
+
+**“Por que não AHP?”**
+No legado, o AHP escolhia fornecedor (multicritério). Aqui a decisão é single-criterion: quanto comprar de cada produto; AHP seria artificial.
+
+**“Que regressão é essa?”**
+É uma tendência linear no tempo (uma variável: semana), da parte de séries temporais; não é a regressão causal com variáveis independentes da aula 11.
 
 ## Checklist antes de apresentar
 

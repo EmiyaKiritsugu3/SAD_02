@@ -24,10 +24,10 @@ Lance um dia por vez, com a quantidade vendida de cada produto. O resumo pode se
 
 A aba **Previsão** mostra o histórico semanal de até 52 semanas, a previsão da próxima semana e o erro do método. O dono escolhe a **semana de referência** no topo e pode trocar o método:
 
-- **Automático:** testa média móvel, suavização exponencial e regressão; escolhe o menor MAE no backtest.
+- **Automático:** testa média móvel, suavização exponencial e tendência linear (regressão); escolhe o menor DAM no backtest.
 - **Manual:** fixa o método e ajusta a janela da média móvel ou o alfa da suavização.
 
-Um produto selecionável aparece em um gráfico largo, com o histórico e a previsão. As tabelas mostram **todos os produtos**: erro (MAE/MAPE) e a próxima semana. O método escolhido também alimenta a aba Compras.
+Um produto selecionável aparece em um gráfico largo, com o histórico e a previsão. As tabelas mostram **todos os produtos**: erro (DAM/EPAM) e a próxima semana. O método escolhido também alimenta a aba Compras.
 
 ### 4. Compras
 
@@ -46,13 +46,24 @@ A **cobertura de segurança** fica na lista de compras: 1 dia por padrão, ajust
 
 ### Modelos
 
-- Média móvel (janela 4), suavização exponencial (α 0,3) e regressão linear.
+- Média móvel (janela 4), suavização exponencial (α 0,3) e tendência linear (regressão).
+- No automático, a janela é 4 e o alfa é 0,3; o manual permite janela 1–12 e alfa 0,05–0,95.
 - Menos de 4 semanas: sem previsão.
 - De 4 a 7 semanas: média móvel.
-- A partir de 8 semanas: backtest nas últimas 4 semanas e escolha automática pelo menor MAE.
+- A partir de 8 semanas: backtest nas últimas 4 semanas e escolha automática pelo menor DAM.
 - Gráfico com até 52 semanas + 1 prevista, com um produto selecionável.
 - A semana corrente entra no histórico com os dias já lançados; a previsão é revista quando ela fecha.
-- “Como o SAD prevê” e a tabela de erro mostram método, MAE, MAPE e backtest.
+- “Como o SAD prevê” e a tabela de erro mostram método, DAM, EPAM e backtest.
+- DAM/EPAM não são intervalo de previsão; intervalos (`Se`/`t`) ficam fora do MVP.
+
+### Glossário de erro
+
+- **DAM (desvio absoluto médio)** = MAE (*mean absolute error*): média de `|previsto − real|`.
+- **EPAM (erro percentual absoluto médio)** = MAPE (*mean absolute percentage error*): média de `|previsto − real| / real`, em %. Semanas com venda real zero são ignoradas; se todas forem zero, o EPAM fica “—”.
+- **EQM/REQM** = MSE/RMSE; não usados no MVP.
+- **Backtest:** as últimas 4 semanas são separadas, o modelo treina antes delas e prevê; DAM/EPAM medem o erro, não são intervalo de previsão.
+
+Referências do alinhamento: `Sries_Temporais.pdf` (“Medindo acurácia”, “Médias móveis”); `11_-_SAD_-_Analise_de_regressao.pptx.pdf` (“O erro padrão”, “Um intervalo de previsão aproximado/exato”); bibliografia de Turban e Sprague & Watson (`Semana_01`/`Semana_02`); AHP (`Semana_09`).
 
 ## Dados de exemplo
 
@@ -122,6 +133,7 @@ npm test
 - Sem CSV, multiusuário ou integração com ERP.
 - A base de dados diária está pronta para uma futura integração com o caixa/PDV; a integração em si não faz parte do MVP.
 - A previsão é uma sugestão; o dono decide a compra final.
+- Sem AHP: a decisão é single-criterion (não multicritério).
 
 Esses itens ficam como trabalho futuro. O foco do MVP é a decisão semanal, com uma interface simples e explicável.
 

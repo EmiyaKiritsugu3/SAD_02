@@ -784,25 +784,25 @@
             <div class="metodos">
               <div class="metodo"><div><strong>Média móvel</strong><small>Reage rápido; ignora tendência.</small></div></div>
               <div class="metodo"><div><strong>Suavização exponencial</strong><small>Pesa mais as semanas recentes.</small></div></div>
-              <div class="metodo"><div><strong>Regressão linear</strong><small>Captura tendência de crescimento ou queda.</small></div></div>
+              <div class="metodo"><div><strong>Tendência linear (regressão)</strong><small>Captura tendência de crescimento ou queda.</small></div></div>
             </div>
-            <p style="margin-top: 14px; color: var(--muted); font-size: 0.78rem; line-height: 1.5;">O modo automático testa os três métodos nas últimas 4 semanas e escolhe o menor MAE. O backtest e a tabela de erro ficam na própria aba Previsão.</p>
+            <p style="margin-top: 14px; color: var(--muted); font-size: 0.78rem; line-height: 1.5;">O modo automático testa os três métodos nas últimas 4 semanas e escolhe o menor DAM. O backtest e a tabela de erro ficam na própria aba Previsão.</p>
             <div class="metrica-linha">
-              <div class="metrica"><small>Arroz</small><strong>MAE 2,8 un</strong></div>
-              <div class="metrica"><small>MAPE</small><strong>6,7%</strong></div>
-              <div class="metrica"><small>Leite</small><strong>MAE 4,8 un</strong></div>
-              <div class="metrica"><small>MAPE</small><strong>7,5%</strong></div>
+              <div class="metrica"><small>Arroz</small><strong>DAM 2,8 un</strong></div>
+              <div class="metrica"><small>EPAM</small><strong>6,7%</strong></div>
+              <div class="metrica"><small>Leite</small><strong>DAM 4,8 un</strong></div>
+              <div class="metrica"><small>EPAM</small><strong>7,5%</strong></div>
             </div>
             <div class="aviso" style="margin-top: 14px;"><strong>Leitura:</strong> o erro está na tela. A decisão sabe o quanto está apostando — não é uma caixa-preta.</div>
           </div>
           <div>
-            <img class="shot" src="slides/img/app-grafico.png?v=20261128b" alt="Aba Previsão do Mercadinho Seridó com histórico de 52 semanas e a próxima semana prevista">
-            <p class="shot-caption">Tela real: 52 semanas + 1 prevista, com método, MAE, MAPE e backtest na aba Previsão.</p>
+            <img class="shot" src="slides/img/app-grafico.png?v=20261128c" alt="Aba Previsão do Mercadinho Seridó com histórico de 52 semanas e a próxima semana prevista">
+            <p class="shot-caption">Tela real: 52 semanas + 1 prevista, com método, DAM, EPAM e backtest na aba Previsão.</p>
           </div>
         </div>
       </div>
-      <div class="rodape"><span>MAE e MAPE calculados no backtest de 4 semanas.</span><span>A mostra é o exemplo; o método roda sobre os dados do dono.</span></div>
-      <div class="notas">Previsão: o importante não é o método mais sofisticado, é saber o erro. O automático escolhe por MAE. No exemplo, o arroz teve MAE de 2,8 unidades e MAPE de 6,7%; o leite, MAE de 4,8 e MAPE de 7,5%.</div>
+      <div class="rodape"><span>DAM e EPAM calculados no backtest de 4 semanas; não são intervalo de previsão.</span><span>A mostra é o exemplo; o método roda sobre os dados do dono.</span></div>
+      <div class="notas">Previsão: o importante não é o método mais sofisticado, é saber o erro. O automático escolhe por DAM. No exemplo, o arroz teve DAM de 2,8 unidades e EPAM de 6,7%; o leite, DAM de 4,8 e EPAM de 7,5%. DAM/EPAM medem o erro, não são intervalo de previsão.</div>
     </section>
 
     <section class="slide" data-slide="6">
@@ -877,6 +877,7 @@ custo      = sugestão × custo unitário</code>
               <li>Estoque manual: o app não é PDV.</li>
               <li>Sem lead time, validade ou orçamento.</li>
               <li>Sem fornecedores, CSV ou multiusuário.</li>
+              <li>Sem AHP: a decisão é single-criterion, não multicritério.</li>
               <li>Próximo passo: validar com um mercadinho real.</li>
               <li>A versão frigorífico ficou preservada como legado.</li>
             </ul>

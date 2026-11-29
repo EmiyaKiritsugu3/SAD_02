@@ -53,3 +53,7 @@ segurança = estoque de segurança manual > 0
 - **Exemplo:** os 10 produtos usam 0 (automático); Compras em **R$ 2.350,10**.
 - **Transparência:** a coluna Segurança mostra `auto`/`manual` e o “Como calculamos” mostra o valor e a origem.
 - **Fora de escopo:** erro do modelo na segurança, lead time, validade e cobertura por produto.
+
+## Atualização — medidas de erro
+
+A tabela de erro usa **DAM** (desvio absoluto médio = MAE) e **EPAM** (erro percentual absoluto médio = MAPE); o automático escolhe o menor DAM. No automático, a janela é 4 e o alfa é 0,3; o manual permite janela 1–12 e alfa 0,05–0,95. DAM/EPAM medem o erro; **não são intervalo de previsão** — intervalos (`Se`/`t`) ficam fora do MVP.
