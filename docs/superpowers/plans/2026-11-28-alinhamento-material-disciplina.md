@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+> **Status:** executado no PR #11 (merge `284da94`); checkboxes marcados para registro.
+
 **Goal:** Alinhar o vocabulário, as métricas e o discurso do Mercadinho Seridó ao material da disciplina, sem alterar a decisão, as fórmulas ou os números do MVP.
 
 **Architecture:** Mudanças de copy e documentação. Nenhum código de domínio muda. A interface passa a usar **DAM/EPAM** (com o mapeamento para MAE/MAPE), a regressão vira **tendência linear**, e notas explicam intervalo, `k` e AHP. O P0 preserva os números; o P1 (modelo) fica para uma decisão separada.
@@ -49,7 +51,7 @@
 - Consumes: spec acima.
 - Produces: definições únicas de DAM/EPAM/EQM/REQM e o mapeamento para MAE/MAPE; os tasks seguintes usam esses termos.
 
-- [ ] **Step 1: Adicionar o glossário ao README**
+- [x] **Step 1: Adicionar o glossário ao README**
 
 Inserir depois de “Modelos”:
 
@@ -62,7 +64,7 @@ Inserir depois de “Modelos”:
 - **Backtest:** as últimas 4 semanas são separadas, o modelo treina antes delas e prevê; DAM/EPAM medem o erro, não são intervalo de previsão.
 ```
 
-- [ ] **Step 2: Adicionar as referências**
+- [x] **Step 2: Adicionar as referências**
 
 No fim do glossário, citar as seções do material:
 
@@ -70,12 +72,12 @@ No fim do glossário, citar as seções do material:
 Referências do alinhamento: `Sries_Temporais.pdf` (“Medindo acurácia”, “Médias móveis”); `11_-_SAD_-_Analise_de_regressao.pptx.pdf` (“O erro padrão”, “Um intervalo de previsão aproximado/exato”); bibliografia de Turban e Sprague & Watson (`Semana_01`/`Semana_02`); AHP (`Semana_09`).
 ```
 
-- [ ] **Step 3: Verificar**
+- [x] **Step 3: Verificar**
 
 Run: `grep -n "DAM\|EPAM\|EQM\|REQM\|Sries_Temporais" README.md`
 Expected: as definições e as referências aparecem; nenhuma cópia de PDF.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add README.md
@@ -95,7 +97,7 @@ git commit -m "docs: adiciona glossário DAM/EPAM alinhado à disciplina"
 - Consumes: glossário da Task 1.
 - Produces: rótulos visíveis **DAM/EPAM** e **Tendência linear (regressão)**; nenhuma mudança de lógica; o screenshot novo é usado na Task 3.
 
-- [ ] **Step 1: Trocar os rótulos visíveis em `js/app.js`**
+- [x] **Step 1: Trocar os rótulos visíveis em `js/app.js`**
 
 Substituir, sem tocar em `metricas.mae`/`metricas.mape`:
 
@@ -113,7 +115,7 @@ caption "Quanto menor, melhor. O automático escolhe o menor MAE por produto." -
 "Regressão linear:" (lista “Como o SAD prevê”)        -> "Tendência linear (regressão):"
 ```
 
-- [ ] **Step 2: Adicionar as notas de escopo**
+- [x] **Step 2: Adicionar as notas de escopo**
 
 No card de método, acrescentar uma nota:
 
@@ -127,16 +129,16 @@ No “Como calculamos” de Compras, acrescentar:
 DAM/EPAM medem o erro médio; não são intervalo de previsão.
 ```
 
-- [ ] **Step 3: Bump da versão**
+- [x] **Step 3: Bump da versão**
 
 Em `index.html`, trocar `?v=20261128b` por `?v=20261128c` em CSS e scripts.
 
-- [ ] **Step 4: Verificar sintaxe e testes**
+- [x] **Step 4: Verificar sintaxe e testes**
 
 Run: `node --check js/app.js && npm test`
 Expected: **77/77 passando**.
 
-- [ ] **Step 5: Conferir o app e recapturar o screenshot**
+- [x] **Step 5: Conferir o app e recapturar o screenshot**
 
 Com o servidor local (`python3 -m http.server 8000`), abrir a aba **Previsão**, selecionar **Arroz** e capturar o card do gráfico em 1440×900 para `slides/img/app-grafico.png`. Conferir:
 
@@ -144,7 +146,7 @@ Com o servidor local (`python3 -m http.server 8000`), abrir a aba **Previsão**,
 - **DAM 2,8 un** e **EPAM 6,7%**;
 - Compras continua **R$ 2.350,10** e Arroz **5,6 AUTO / 37 un / R$ 832,50**.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add js/app.js index.html slides/img/app-grafico.png
@@ -164,7 +166,7 @@ git commit -m "feat: usa DAM/EPAM e tendência linear na interface"
 - Consumes: labels da Task 2 e screenshot novo.
 - Produces: deck/PDF coerentes com o app; 10 páginas.
 
-- [ ] **Step 1: Atualizar o slide 5**
+- [x] **Step 1: Atualizar o slide 5**
 
 No `slides.html`, slide `data-slide="5"`:
 
@@ -179,7 +181,7 @@ notas "MAE/MAPE"                            -> "DAM/EPAM"
 src="...app-grafico.png?v=20261128b"        -> "?v=20261128c"
 ```
 
-- [ ] **Step 2: Atualizar o slide 8 (limites)**
+- [x] **Step 2: Atualizar o slide 8 (limites)**
 
 Adicionar à lista “Limites e próximos passos”:
 
@@ -187,19 +189,19 @@ Adicionar à lista “Limites e próximos passos”:
 <li>Sem AHP: a decisão é single-criterion, não multicritério.</li>
 ```
 
-- [ ] **Step 3: Re-renderizar deck e PDF**
+- [x] **Step 3: Re-renderizar deck e PDF**
 
 Re-renderizar `deck-06.png` (slide 5) e `deck-09.png` (slide 8) em 1440×900, com `?captura#6` e `?captura#9` (o hash precisa ser só o número). Se “Tendência linear (regressão)” quebrar o layout da lista, use “Tendência linear” no slide; o app mantém o rótulo completo. Se o card de limites estourar com o AHP, use “Sem AHP (decisão single-criterion)” em uma linha ou mova para as notas. Remontar `slides.pdf` com PIL em 96 dpi.
 
 Run: `pdfinfo slides.pdf | grep Pages`
 Expected: `Pages: 10`.
 
-- [ ] **Step 4: Verificar textos**
+- [x] **Step 4: Verificar textos**
 
 Run: `grep -n "MAE\|MAPE\|Regressão linear" slides.html`
 Expected: nenhum rótulo visível antigo; o mapeamento pode aparecer apenas em nota/glossário, se houver.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add slides.html slides/img/deck-06.png slides/img/deck-09.png slides.pdf
@@ -221,7 +223,7 @@ git commit -m "docs: alinha slides e PDF a DAM/EPAM e ao escopo do MVP"
 - Consumes: glossário e labels.
 - Produces: documentação consistente; nenhum número alterado.
 
-- [ ] **Step 1: Atualizar README**
+- [x] **Step 1: Atualizar README**
 
 - Trocar **todas** as ocorrências de “menor MAE” (2 no README), “MAE/MAPE” e “MAE, MAPE” por “menor DAM”, “DAM/EPAM” e “DAM, EPAM”.
 - Trocar “Regressão linear” / “regressão linear” (case-insensitive) por “Tendência linear (regressão)” na seção de modelos.
@@ -229,23 +231,23 @@ git commit -m "docs: alinha slides e PDF a DAM/EPAM e ao escopo do MVP"
 - Acrescentar: “No automático, janela 4 e alfa 0,3; o manual permite 1–12 e 0,05–0,95.”
 - Acrescentar em limitações: “Sem AHP: decisão single-criterion.”
 
-- [ ] **Step 2: Atualizar verificação e cola**
+- [x] **Step 2: Atualizar verificação e cola**
 
 - `docs/verificacao.md`: “MAE/MAPE” -> “DAM/EPAM”; a checagem do slide 5.
 - `docs/demo-rapida.md`: “MAE/MAPE” -> “DAM/EPAM”; a pergunta “O que é MAE?” -> “O que é DAM (MAE)?”; acrescentar “não é intervalo”.
 - A cola deve continuar com os números atuais.
 
-- [ ] **Step 3: Atualizar as specs**
+- [x] **Step 3: Atualizar as specs**
 
 - Na spec de Previsão: “MAE” -> “DAM”, “MAPE” -> “EPAM”; acrescentar a nota de intervalo e o `k=4/α=0,3`.
 - Na spec original, substituir as quatro ocorrências atuais: “MAE/MAPE” (linha 56) -> “DAM/EPAM”; “regressão linear” (linha 142) -> “tendência linear (regressão)”; “menor MAE” (linha 145) -> “menor DAM”; “MAE, MAPE” (linha 148) -> “DAM, EPAM”. A nota de atualização no topo já existe; acrescentar apenas “DAM/EPAM = MAE/MAPE”.
 
-- [ ] **Step 4: Verificar**
+- [x] **Step 4: Verificar**
 
 Run: `grep -RniE "MAE|MAPE|Regressão linear" README.md docs/verificacao.md docs/demo-rapida.md docs/superpowers/specs/2026-11-27-mercadinho-previsao-legado-design.md docs/superpowers/specs/2026-11-27-mercadinho-serido-design.md`
 Expected: MAE/MAPE aparecem apenas no mapeamento “DAM = MAE” / “EPAM = MAPE”; nenhum rótulo isolado.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add README.md docs/verificacao.md docs/demo-rapida.md docs/superpowers/specs
@@ -264,11 +266,11 @@ git commit -m "docs: alinha documentação a DAM/EPAM e ao escopo"
 - Consumes: glossário, notas e resultados.
 - Produces: respostas curtas para as perguntas que o material da disciplina provoca.
 
-- [ ] **Step 1: Atualizar os termos do roteiro**
+- [x] **Step 1: Atualizar os termos do roteiro**
 
 Trocar “MAE” por “DAM” e “MAPE” por “EPAM” na seção de Previsão e no exemplo do arroz. Ajustar “menor MAE” para “menor DAM”.
 
-- [ ] **Step 2: Adicionar as perguntas**
+- [x] **Step 2: Adicionar as perguntas**
 
 Em “Perguntas prováveis”:
 
@@ -295,16 +297,16 @@ No legado, o AHP escolhia fornecedor (multicritério). Aqui a decisão é single
 É uma tendência linear no tempo (uma variável: semana), da parte de séries temporais; não é a regressão causal com variáveis independentes da aula 11.
 ```
 
-- [ ] **Step 3: Replicar as respostas curtas na cola**
+- [x] **Step 3: Replicar as respostas curtas na cola**
 
 Em `docs/demo-rapida.md`, seção “Se perguntarem”, acrescentar as versões de 1–2 linhas das respostas acima.
 
-- [ ] **Step 4: Verificar**
+- [x] **Step 4: Verificar**
 
 Run: `grep -n "DAM\|EPAM\|AHP\|intervalo\|k=4\|janela 4" slides/roteiro.md docs/demo-rapida.md`
 Expected: as respostas estão presentes e não há “MAE” isolado.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add slides/roteiro.md docs/demo-rapida.md
@@ -319,17 +321,17 @@ git commit -m "docs: prepara respostas da banca para DAM, intervalo, k e AHP"
 - Verify: app, slides, PDF, docs.
 - No new source files.
 
-- [ ] **Step 1: Testes e sintaxe**
+- [x] **Step 1: Testes e sintaxe**
 
 Run: `for f in js/*.js; do node --check "$f"; done && npm test`
 Expected: **77/77**.
 
-- [ ] **Step 2: Varredura de rótulos**
+- [x] **Step 2: Varredura de rótulos**
 
 Run: `grep -RniE "MAE|MAPE|Regressão linear" js/app.js slides.html README.md docs/verificacao.md docs/demo-rapida.md slides/roteiro.md`
 Expected: somente o mapeamento “DAM = MAE” / “EPAM = MAPE” e identificadores internos `mae`/`mape`; nenhum rótulo visível isolado.
 
-- [ ] **Step 3: Smoke local**
+- [x] **Step 3: Smoke local**
 
 Conferir em 1440×950 e 360×800:
 
@@ -338,13 +340,13 @@ Conferir em 1440×950 e 360×800:
 - “Como calculamos”: nota de que DAM/EPAM não são intervalo;
 - mobile sem overflow.
 
-- [ ] **Step 4: Slides/PDF**
+- [x] **Step 4: Slides/PDF**
 
 Run: `pdfinfo slides.pdf | grep Pages`
 Expected: `Pages: 10`.
 Conferir no slide 5 “DAM/EPAM”, no slide 8 “Sem AHP” e a imagem nova.
 
-- [ ] **Step 5: PR e Pages**
+- [x] **Step 5: PR e Pages**
 
 Commit, push e abrir PR. Aguardar **SonarCloud** e **GitGuardian**; mergear e acompanhar o Pages. Validar app/slides/PDF no ar. Se o Sonar acusar algo, corrigir antes do merge.
 
