@@ -4,7 +4,7 @@
 **Status:** MVP aprovado para implementação
 **Substitui:** a versão frigorífico (SAD de abate/estoque), que permanece no histórico do Git.
 
-> **Atualização 2026-11-28:** na interface, o campo passou a ser chamado **estoque de segurança**; a chave interna `estoqueMinimo` foi mantida por compatibilidade. A previsão passou a ser da **próxima semana** (52 + 1); o backtest continua de 4 semanas. A regra vigente está na spec de Previsão.
+> **Atualização 2026-11-28:** na interface, o campo passou a ser chamado **estoque de segurança**; a chave interna `estoqueMinimo` foi mantida por compatibilidade. A previsão passou a ser da **próxima semana** (52 + 1); o backtest continua de 4 semanas. A regra vigente está na spec de Previsão. DAM/EPAM são os nomes da disciplina para MAE/MAPE.
 
 ## 1. Contexto e objetivo
 
@@ -53,7 +53,7 @@ O que ficou fora pode virar trabalho futuro; o MVP precisa ser simples e defens�
 - Busca/filtro por nome.
 - Linhas sem previsão mostram “sem dados” e não entram no total.
 - Linhas com necessidade zero mostram “estoque cobre”.
-- Ao selecionar um produto, exibe o gráfico 12 + 4 e o bloco recolhido “Como calculamos” (método, MAE/MAPE, fórmula da compra).
+- Ao selecionar um produto, exibe o gráfico 12 + 4 e o bloco recolhido “Como calculamos” (método, DAM/EPAM, fórmula da compra).
 - Rodapé: custo total estimado da compra.
 - Estado vazio: “Cadastre produtos e vendas para ver a compra sugerida”, com atalhos para Vendas e Produtos.
 - Aviso se a última venda estiver há mais de 2 semanas: a compra é para a semana seguinte à última venda registrada, não para a semana corrente.
@@ -139,13 +139,13 @@ O que ficou fora pode virar trabalho futuro; o MVP precisa ser simples e defens�
 
 ### 5.1 Previsão
 
-- Modelos: média móvel (janela 4), suavização exponencial (alfa 0,3) e regressão linear.
+- Modelos: média móvel (janela 4), suavização exponencial (alfa 0,3) e tendência linear (regressão).
 - Menos de 4 semanas: sem previsão.
 - De 4 a 7 semanas: média móvel das semanas disponíveis.
-- A partir de 8 semanas: backtest nas últimas 4 semanas e escolha automática do menor MAE.
+- A partir de 8 semanas: backtest nas últimas 4 semanas e escolha automática do menor DAM.
 - Horizonte de 4 semanas.
 - O gráfico mostra as últimas 12 semanas registradas + as 4 previstas (ou todas as disponíveis, se houver menos de 12), com o eixo Y começando em zero.
-- “Como calculamos” mostra método, janela/alfa, MAE, MAPE e os valores do backtest.
+- “Como calculamos” mostra método, janela/alfa, DAM, EPAM e os valores do backtest.
 - A previsão é sempre para a semana seguinte à última semana registrada.
 
 ### 5.2 Compra sugerida

@@ -38,8 +38,8 @@
 
 - Abra **Previsão**.
 - Mostre o **gráfico único de 52 + 1** e o seletor de produto.
-- Aponte o método **Automático** e a tabela de erro (MAE/MAPE).
-- Frase: “O método é escolhido pelo menor MAE; o erro fica na tela.”
+- Aponte o método **Automático** e a tabela de erro (DAM/EPAM).
+- Frase: “O método é escolhido pelo menor DAM; o erro fica na tela.”
 - Opcional: troque para **Arroz** e mostre a próxima semana.
 
 ### 3. Vendas — o dado (1 min)
@@ -73,5 +73,5 @@
 
 - **Por que semanal?** É a rotina de compra do mercadinho; o dia é a fonte, a semana é a decisão.
 - **Por que 1 dia de segurança?** É uma política explícita e ajustável (1–7 dias); não é uma garantia. Para lead time, 2–3 dias podem ser mais prudentes.
-- **O que é MAE?** Erro médio absoluto: a média de `|previsto − real|` no backtest de 4 semanas.
+- **O que é DAM (MAE)?** Desvio absoluto médio = erro médio absoluto: a média de `|previsto − real|` no backtest de 4 semanas. Não é intervalo de previsão.
 - **É um PDV/ERP?** Não; é uma camada de decisão. O caixa/ERP continua separado.
