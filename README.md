@@ -72,7 +72,27 @@ Na primeira abertura, o app carrega 10 produtos e as últimas 52 semanas de vend
 - **Carregar exemplo** — restaura o conjunto de exemplo.
 - **Limpar dados** — apaga produtos e vendas e começa do zero.
 
-Qualquer edição remove o selo de exemplo. Os dados ficam no `localStorage` do navegador (`mercadinho-serido:v2`); nada é enviado a servidor. Se o navegador tiver o exemplo antigo de 12 semanas, ele é regenerado com 52 ao carregar; um exemplo editado (sem o selo) é preservado.
+Qualquer edição troca o selo para **Histórico de exemplo** — as vendas simuladas continuam no histórico e nas previsões. O selo **Seus dados** só aparece quando não resta nenhum dia do exemplo: depois de **Limpar dados** ou de apagar todos os dias de venda. Os dados ficam no `localStorage` do navegador (`mercadinho-serido:v2`); nada é enviado a servidor. Se o navegador tiver o exemplo antigo de 12 semanas, ele é regenerado com 52 ao carregar; um exemplo editado é preservado e passa a mostrar o selo **Histórico de exemplo**.
+
+## Apresentação, instruções e contato
+
+Duas abas fecham os requisitos de apresentação do trabalho:
+
+- **Sobre** — problema, usuário e decisão apoiada; como o app decide (backtest, DAM, fórmula da necessidade); passo a passo de uso; origem dos dados e limites.
+- **Equipe** — integrante, e-mail institucional, instituição e links do app e do repositório.
+
+## Fontes de referência
+
+A série de demonstração é ilustrativa. As referências públicas consultadas para calibrar volumes e preços ao usar dados reais são:
+
+| Fonte | Uso | Link |
+|---|---|---|
+| IBGE — POF 2017-2018 | Aquisição alimentar domiciliar per capita anual (kg/pessoa/ano), Nordeste | <https://sidra.ibge.gov.br/tabela/8157> |
+| DIEESE / Conab — Cesta Básica | Preços médios por produto; Natal, out/2026: R$ 678,05 | <https://www.dieese.org.br/cesta/> |
+| IBGE — Censo 2022 | Caicó/RN: 61.146 habitantes | <https://cidades.ibge.gov.br/brasil/rn/caico/panorama> |
+| CEASA-RN | Boletim diário de preços de hortifrúti | <https://transparencia.ceasa.rn.gov.br/> |
+
+Consultadas em 07/12/2026.
 
 ## Como rodar
 
@@ -95,7 +115,7 @@ Abra:
 npm test
 ```
 
-**77 testes** com `node:test`, cobrindo estado/persistência, política de cobertura, migração do formato semanal, produtos, dias, série semanal, resumos por período, previsão, compra sugerida, segurança automática/manual e arredondamento. O smoke test manual com Playwright está documentado em [`docs/verificacao.md`](docs/verificacao.md) e cobre as quatro abas, o CRUD de produtos, o lançamento diário, os períodos, a previsão 52 + 1, a cobertura de segurança, o override manual, o exemplo/limpar, o backtest, a falha de gravação e o mobile em 360 px.
+**77 testes** com `node:test`, cobrindo estado/persistência, política de cobertura, migração do formato semanal, produtos, dias, série semanal, resumos por período, previsão, compra sugerida, segurança automática/manual e arredondamento. O smoke test manual com Playwright está documentado em [`docs/verificacao.md`](docs/verificacao.md) e cobre as quatro abas originais, o CRUD de produtos, o lançamento diário, os períodos, a previsão 52 + 1, a cobertura de segurança, o override manual, o exemplo/limpar, o backtest, a falha de gravação e o mobile em 360 px. As abas **Sobre** e **Equipe** foram verificadas à parte, em desktop e em 390 px.
 
 ## Estrutura
 
@@ -111,7 +131,7 @@ npm test
 │   ├── previsao.js    # média móvel, SES, regressão e backtest
 │   ├── compras.js     # compra sugerida
 │   ├── charts.js      # gráfico SVG
-│   └── app.js         # interface das 4 abas
+│   └── app.js         # interface das 6 abas
 ├── test/
 ├── slides.html
 ├── slides.pdf

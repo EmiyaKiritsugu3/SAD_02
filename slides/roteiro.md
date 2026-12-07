@@ -68,7 +68,7 @@
 
 ## 9. Entrega e limites (50 s)
 
-- **Entrega:** 4 abas, previsão com 52 + 1, segurança automática com override manual, compra sugerida, exemplo rotulado, dados no navegador, 77 testes e deploy no GitHub Pages.
+- **Entrega:** 6 abas (incluindo Sobre e Equipe), previsão com 52 + 1, segurança automática com override manual, compra sugerida, exemplo rotulado, dados no navegador, 77 testes e deploy no GitHub Pages.
 - **Limites:** estoque manual; sem lead time, validade, orçamento, fornecedores, CSV ou multiusuário.
 - **Próximo passo:** validar com um mercadinho real e, depois, integrar ao caixa/ERP.
 - A versão frigorífico ficou preservada como legado no Git.

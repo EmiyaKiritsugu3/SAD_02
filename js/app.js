@@ -1,10 +1,11 @@
-// Mercadinho Seridó — interface das três abas.
+// Mercadinho Seridó — interface das seis abas.
 const App = (() => {
   const state = {
     aba: "compras",
     produtos: [],
     dias: [],
     exemplo: false,
+    demoRestante: false,
     produtoSelecionado: null,
     dataSelecionada: Vendas.normalizarDia(new Date()),
     periodo: "semana",
@@ -107,11 +108,13 @@ const App = (() => {
   }
 
   function salvar() {
+    if (state.dias.length === 0) state.demoRestante = false;
     const ok = Estado.salvar({
       versao: 2,
       produtos: state.produtos,
       dias: state.dias,
       exemplo: state.exemplo,
+      demoRestante: state.demoRestante,
       politica: { diasCobertura: state.diasCobertura },
     });
     state.erroPersistencia = ok ? null : "Não foi possível gravar os dados neste navegador. As alterações valem só nesta sessão.";
@@ -125,10 +128,28 @@ const App = (() => {
     return ok;
   }
 
+  function marcarHistoricoExemplo() {
+    if (state.exemplo && state.dias.length > 0) state.demoRestante = true;
+    state.exemplo = false;
+    if (state.dias.length === 0) state.demoRestante = false;
+  }
+
+  // Registros v2 anteriores ao selo "Histórico de exemplo" não têm o campo.
+  // Se ainda carregam o conjunto de produtos do exemplo, o histórico é simulado.
+  function legadoComHistoricoExemplo(estado) {
+    if (estado.demoRestante !== undefined || estado.exemplo) return false;
+    if (!state.dias.length || !state.produtos.length) return false;
+    const ids = new Set(Estado.IDS_EXEMPLO);
+    return state.produtos.every((p) => ids.has(p.id));
+  }
+
   function aplicarEstado(estado) {
     state.produtos = Array.isArray(estado.produtos) ? estado.produtos : [];
     state.dias = Array.isArray(estado.dias) ? estado.dias : [];
     state.exemplo = Boolean(estado.exemplo);
+    state.demoRestante = estado.demoRestante === undefined
+      ? legadoComHistoricoExemplo(estado)
+      : Boolean(estado.demoRestante);
     const dias = Number(estado.politica?.diasCobertura);
     state.diasCobertura = Number.isInteger(dias) && dias >= 1 && dias <= 7 ? dias : 1;
     if (!state.produtos.some((p) => p.id === state.produtoSelecionado)) {
@@ -166,12 +187,16 @@ const App = (() => {
   function garantirSelecoes() {
     const ids = state.produtos.map((p) => p.id);
     if (!ids.includes(state.produtoPrevisao)) {
+      // Padrão da aba Previsão: o produto de maior receita no histórico.
+      // Receita (quantidade × preço) reflete o peso na decisão semanal melhor
+      // que o volume bruto, que favorece itens de giro diário como o pão.
       const ranking = state.produtos
         .map((p) => {
           const valores = Vendas.serieSemanal(state.dias, p.id).valores;
-          return { id: p.id, total: valores.reduce((soma, valor) => soma + valor, 0) };
+          const quantidade = valores.reduce((soma, valor) => soma + valor, 0);
+          return { id: p.id, quantidade, receita: quantidade * (Number(p.preco) || 0) };
         })
-        .sort((a, b) => b.total - a.total);
+        .sort((a, b) => b.receita - a.receita || b.quantidade - a.quantidade);
       state.produtoPrevisao = ranking[0]?.id ?? null;
     }
     const semanas = semanasDisponiveis();
@@ -246,9 +271,24 @@ const App = (() => {
     return `<div class="semana-label">Último dia<br><strong>${fmtDataLonga(ultimo)}</strong></div>`;
   }
 
+  function mostrarHistoricoExemplo() {
+    return state.demoRestante && state.dias.length > 0;
+  }
+
+  function avisoDados() {
+    if (state.exemplo) {
+      return `<div class="aviso"><strong>Dados de exemplo.</strong> Edite ou limpe em Produtos para usar os seus.</div>`;
+    }
+    if (mostrarHistoricoExemplo()) {
+      return `<div class="aviso"><strong>Histórico de exemplo.</strong> As vendas simuladas continuam nas previsões e compras. Use <strong>Limpar dados</strong> em Produtos para começar do zero.</div>`;
+    }
+    return "";
+  }
+
   function acoesProdutos() {
-    const rotulo = state.exemplo ? "Dados de exemplo" : "Seus dados";
-    return `<span class="badge ${state.exemplo ? "" : "ok"}">${rotulo}</span>`;
+    if (state.exemplo) return `<span class="badge">Dados de exemplo</span>`;
+    if (mostrarHistoricoExemplo()) return `<span class="badge">Histórico de exemplo</span>`;
+    return `<span class="badge ok">Seus dados</span>`;
   }
 
   function renderTopbar() {
@@ -261,6 +301,8 @@ const App = (() => {
       previsao: ["Previsão de demanda", "Histórico, métodos e erro de previsão."],
       vendas: ["Vendas", "Lance o dia e consulte por dia, semana, mês ou ano."],
       produtos: ["Produtos", "Os produtos que o mercadinho compra e vende."],
+      sobre: ["Sobre o app", "O problema, como a decisão é calculada e como usar."],
+      equipe: ["Equipe", "Quem desenvolveu e como entrar em contato."],
     }[state.aba] || ["Compras", ""];
     titulo.textContent = info[0];
     subtitulo.textContent = info[1];
@@ -269,6 +311,8 @@ const App = (() => {
       compras: acoesCompras,
       vendas: acoesVendas,
       produtos: acoesProdutos,
+      sobre: () => "",
+      equipe: () => "",
     };
     acoes.innerHTML = (porAba[state.aba] || acoesCompras)();
   }
@@ -281,13 +325,19 @@ const App = (() => {
       else botao.removeAttribute("aria-current");
     });
     const badge = document.getElementById("badge-exemplo");
-    if (badge) badge.hidden = !state.exemplo;
+    if (badge) {
+      const demo = state.exemplo || mostrarHistoricoExemplo();
+      badge.hidden = !demo;
+      badge.textContent = state.exemplo ? "Dados de exemplo" : "Histórico de exemplo";
+    }
     atualizarAvisoPersistencia();
     renderTopbar();
 
     if (state.aba === "previsao") renderPrevisao();
     else if (state.aba === "vendas") renderVendas();
     else if (state.aba === "produtos") renderProdutos();
+    else if (state.aba === "sobre") renderSobre();
+    else if (state.aba === "equipe") renderEquipe();
     else renderCompras();
   }
 
@@ -592,7 +642,7 @@ const App = (() => {
       : "";
 
     app.innerHTML = `
-      ${state.exemplo ? `<div class="aviso"><strong>Dados de exemplo.</strong> Edite ou limpe em Produtos para usar os seus.</div>` : ""}
+      ${avisoDados()}
       ${avisoSemVendas}
       ${avisoAtraso}
       <div class="cards-resumo">
@@ -740,7 +790,7 @@ segurança = ${fmtQtd(seguranca)} ${esc(produto.unidade)} (${esc(origemSeguranca
     const produtosComVenda = state.produtos.filter((p) => (resumo.porProduto[p.id]?.quantidade || 0) > 0).length;
 
     app.innerHTML = `
-      ${state.exemplo ? `<div class="aviso"><strong>Dados de exemplo.</strong> Edite ou limpe em Produtos para usar os seus.</div>` : ""}
+      ${avisoDados()}
       <section class="card" aria-labelledby="titulo-lancamento">
         <div class="card-head">
           <div><h2 id="titulo-lancamento" tabindex="-1">Lançamento do dia</h2><p>Escolha o dia, preencha as quantidades e salve.</p></div>
@@ -875,6 +925,100 @@ segurança = ${fmtQtd(seguranca)} ${esc(produto.unidade)} (${esc(origemSeguranca
       </section>`;
   }
 
+  function renderSobre() {
+    const app = document.getElementById("app");
+    if (!app) return;
+    app.innerHTML = `
+      <div class="grid-2">
+        <section class="card" aria-labelledby="titulo-sobre-problema">
+          <div class="card-head">
+            <div><h2 id="titulo-sobre-problema">O problema</h2><p>Por que um mercadinho precisa de um SAD.</p></div>
+          </div>
+          <p>Um mercadinho de bairro em Caicó/RN recompra estoque toda semana. Comprar a mais imobiliza dinheiro e estraga perecíveis; comprar a menos perde venda e afasta cliente. Sem previsão, o dono decide pela memória.</p>
+          <p class="nota"><strong>Usuário:</strong> dono ou gestor do mercadinho. <strong>Decisão apoiada:</strong> quanto comprar de cada produto na próxima semana.</p>
+        </section>
+
+        <section class="card" aria-labelledby="titulo-sobre-metodo">
+          <div class="card-head">
+            <div><h2 id="titulo-sobre-metodo">Como o app decide</h2><p>Previsão estatística e regra de reposição.</p></div>
+          </div>
+          <ul class="lista-explicacao">
+            <li>As vendas lançadas formam uma <strong>série semanal</strong> por produto.</li>
+            <li>Um <strong>backtest</strong> compara média móvel, suavização exponencial e tendência linear, e escolhe o menor <strong>DAM</strong> (erro médio absoluto).</li>
+            <li>A previsão entra em <strong>necessidade = máx(0, previsão + segurança − estoque)</strong>.</li>
+            <li>A segurança automática é a <strong>previsão de um dia × dias de cobertura</strong> (1 a 7).</li>
+          </ul>
+          <p class="nota">O erro do método escolhido para cada produto aparece na aba Previsão, em DAM e EPAM.</p>
+        </section>
+
+        <section class="card span-2" aria-labelledby="titulo-sobre-uso">
+          <div class="card-head">
+            <div><h2 id="titulo-sobre-uso">Como usar em quatro passos</h2><p>A ordem importa: a previsão e a compra dependem do histórico.</p></div>
+          </div>
+          <ol class="passos">
+            <li><strong>Cadastre os produtos</strong>Nome, unidade, custo, preço e estoque atual. O estoque de segurança pode ficar em 0 (automático).</li>
+            <li><strong>Lance as vendas do dia</strong>Escolha a data e informe a quantidade vendida de cada produto. O app precisa de pelo menos 4 semanas para sugerir compra.</li>
+            <li><strong>Confira a previsão</strong>Histórico de até 52 semanas, método escolhido e erro. Você pode fixar o método manualmente.</li>
+            <li><strong>Veja a compra</strong>A lista traz a sugestão por produto, o custo estimado e o total da semana.</li>
+          </ol>
+          <p class="nota">Tudo fica salvo neste navegador (localStorage). Não há servidor, login nem envio de dados.</p>
+        </section>
+
+        <section class="card span-2" aria-labelledby="titulo-sobre-dados">
+          <div class="card-head">
+            <div><h2 id="titulo-sobre-dados">Dados e fontes</h2><p>O que está carregado e o que é referência pública.</p></div>
+          </div>
+          <p>Ao abrir pela primeira vez, o app carrega uma <strong>série de demonstração</strong> — 52 semanas e 10 produtos — para mostrar o funcionamento. Ela não representa as vendas de um estabelecimento real.</p>
+          <p>Para trabalhar com dados reais, limpe primeiro a demonstração em <strong>Produtos</strong> → <strong>Limpar dados</strong> (a ação apaga os dados atuais); depois cadastre seus produtos e lance as vendas na aba <strong>Vendas</strong>. Só então as previsões e compras passam a usar apenas os seus números.</p>
+          <h3 class="subtitulo-secao">Referências públicas consultadas</h3>
+          <ul class="fonte-lista">
+            <li><strong><a href="https://sidra.ibge.gov.br/tabela/8157" target="_blank" rel="noopener noreferrer">IBGE — POF 2017-2018</a></strong>Aquisição alimentar domiciliar per capita anual (kg/pessoa/ano) para o Nordeste, por produto.</li>
+            <li><strong><a href="https://www.dieese.org.br/cesta/" target="_blank" rel="noopener noreferrer">DIEESE / Conab — Cesta Básica</a></strong>Preços médios mensais por produto. Natal, outubro de 2026: R$ 678,05.</li>
+            <li><strong><a href="https://cidades.ibge.gov.br/brasil/rn/caico/panorama" target="_blank" rel="noopener noreferrer">IBGE — Censo 2022</a></strong>Caicó/RN: 61.146 habitantes.</li>
+            <li><strong><a href="https://transparencia.ceasa.rn.gov.br/" target="_blank" rel="noopener noreferrer">CEASA-RN</a></strong>Boletim diário de preços de hortifrúti.</li>
+          </ul>
+          <p class="nota">Essas fontes servem para calibrar volumes e preços quando o dono passa a usar os próprios dados. A série de demonstração é ilustrativa. Consultadas em 07/12/2026.</p>
+        </section>
+
+        <section class="card span-2" aria-labelledby="titulo-sobre-limites">
+          <div class="card-head">
+            <div><h2 id="titulo-sobre-limites">Limites de uso</h2></div>
+          </div>
+          <ul class="lista-explicacao">
+            <li>É uma <strong>camada de decisão</strong>: não é PDV nem ERP.</li>
+            <li>Não movimenta estoque automaticamente — o dono atualiza o estoque atual.</li>
+            <li>A previsão é estatística: orienta a compra, não substitui o julgamento do dono.</li>
+          </ul>
+        </section>
+      </div>`;
+  }
+
+  function renderEquipe() {
+    const app = document.getElementById("app");
+    if (!app) return;
+    app.innerHTML = `
+      <section class="card" aria-labelledby="titulo-equipe">
+        <div class="card-head">
+          <div><h2 id="titulo-equipe">Equipe de desenvolvimento</h2><p>Projeto final de Sistemas de Apoio à Decisão — UFRN.</p></div>
+        </div>
+        <div class="equipe-membro">
+          <div class="equipe-avatar" aria-hidden="true">JM</div>
+          <div class="equipe-dados">
+            <strong class="equipe-nome">José Inamar de Medeiros Júnior</strong>
+            <p class="equipe-papel">Desenvolvimento, modelagem e análise de dados</p>
+            <p>E-mail: <a href="mailto:joseinamar@ufrn.edu.br">joseinamar@ufrn.edu.br</a></p>
+            <p>Instituição: Universidade Federal do Rio Grande do Norte (UFRN)</p>
+            <p>Aplicação: <a href="https://emiyakiritsugu3.github.io/SAD_02/">emiyakiritsugu3.github.io/SAD_02</a></p>
+            <p>Código: <a href="https://github.com/emiyakiritsugu3/SAD_02">github.com/emiyakiritsugu3/SAD_02</a></p>
+          </div>
+        </div>
+        <div class="acoes">
+          <a class="botao" href="mailto:joseinamar@ufrn.edu.br?subject=SAD%20Mercadinho%20Serid%C3%B3">Enviar e-mail</a>
+        </div>
+        <p class="nota">Aplicação estática em HTML, CSS e JavaScript, sem dependências externas, publicada no GitHub Pages.</p>
+      </section>`;
+  }
+
   function filtrarLinhas() {
     const input = document.querySelector('[data-campo="filtro"]');
     const linhas = [...document.querySelectorAll("#tabela-compras tbody tr[data-produto]")];
@@ -942,7 +1086,7 @@ segurança = ${fmtQtd(seguranca)} ${esc(produto.unidade)} (${esc(origemSeguranca
     }
     try {
       state.dias = Vendas.salvarDia(state.dias, state.dataSelecionada, valores, state.produtos);
-      state.exemplo = false;
+      marcarHistoricoExemplo();
       salvarComAviso("Dia salvo.");
       render();
       document.getElementById("titulo-lancamento")?.focus();
@@ -955,7 +1099,7 @@ segurança = ${fmtQtd(seguranca)} ${esc(produto.unidade)} (${esc(origemSeguranca
     if (!state.dias.some((d) => d.data === state.dataSelecionada)) return;
     if (!confirm(`Excluir as vendas do dia ${fmtDataLonga(state.dataSelecionada)}?`)) return;
     state.dias = Vendas.removerDia(state.dias, state.dataSelecionada);
-    state.exemplo = false;
+    marcarHistoricoExemplo();
     salvarComAviso("Dia excluído.");
     render();
   }
@@ -993,7 +1137,7 @@ segurança = ${fmtQtd(seguranca)} ${esc(produto.unidade)} (${esc(origemSeguranca
       state.dias = Vendas.removerProduto(state.dias, id);
       if (state.produtoSelecionado === id) state.produtoSelecionado = state.produtos[0]?.id ?? null;
       state.produtoEditando = null;
-      state.exemplo = false;
+      marcarHistoricoExemplo();
       salvarComAviso("Produto removido.");
       render();
     } catch (err) {
@@ -1031,7 +1175,7 @@ segurança = ${fmtQtd(seguranca)} ${esc(produto.unidade)} (${esc(origemSeguranca
         state.produtoSelecionado = novo.id;
       }
       state.produtoEditando = null;
-      state.exemplo = false;
+      marcarHistoricoExemplo();
       salvarComAviso(mensagem);
       render();
       document.getElementById("titulo-lista-produtos")?.focus();
