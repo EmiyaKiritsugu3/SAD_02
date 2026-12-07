@@ -478,6 +478,67 @@ tbody tr:last-child td { border-bottom: none; }
 .aviso.perigo { border-left-color: var(--danger); background: rgba(163, 58, 46, 0.08); color: var(--danger); }
 .aviso strong { white-space: nowrap; }
 .nota { color: var(--muted); font-size: 0.8rem; margin-top: 10px; }
+.nota strong { color: var(--ink); }
+
+/* ---------- Sobre e Equipe ---------- */
+.subtitulo-secao { margin-top: 18px; font-size: 0.95rem; }
+.passos {
+  counter-reset: passo;
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.passos li {
+  counter-increment: passo;
+  position: relative;
+  padding-left: 44px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.passos li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(181, 82, 47, 0.12);
+  color: var(--terracotta-dark);
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  font-weight: 700;
+}
+.passos strong { display: block; color: var(--ink); margin-bottom: 2px; }
+.fonte-lista { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.fonte-lista li {
+  border-left: 3px solid var(--line-strong);
+  padding-left: 12px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.fonte-lista strong { display: block; color: var(--ink); }
+.equipe-membro { display: flex; gap: 18px; align-items: flex-start; }
+.equipe-avatar {
+  flex: 0 0 auto;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  color: #fff8ee;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+}
+.equipe-dados { display: grid; gap: 6px; font-size: 0.9rem; color: var(--muted); min-width: 0; }
+.equipe-dados a { color: var(--terracotta-dark); }
+.equipe-nome { font-family: Georgia, serif; font-size: 1.1rem; color: var(--ink); }
+.equipe-papel { font-weight: 650; color: var(--ink); }
+a.botao { text-decoration: none; }
 
 /* ---------- Toast ---------- */
 .toast {
@@ -543,8 +604,10 @@ tbody tr:last-child td { border-bottom: none; }
 @media (max-width: 640px) {
   .main { padding: 18px 14px 40px; }
   .cards-resumo { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr; }
   .form-grid .campo-largo { grid-column: span 1; }
+  .equipe-membro { flex-direction: column; }
   .card { padding: 16px; }
   .semana-label { text-align: left; }
   .topbar-acoes { flex-direction: column; align-items: stretch; }
