@@ -108,12 +108,13 @@ const App = (() => {
   }
 
   function salvar() {
+    if (state.dias.length === 0) state.demoRestante = false;
     const ok = Estado.salvar({
       versao: 2,
       produtos: state.produtos,
       dias: state.dias,
       exemplo: state.exemplo,
-      demoRestante: state.demoRestante && state.dias.length > 0,
+      demoRestante: state.demoRestante,
       politica: { diasCobertura: state.diasCobertura },
     });
     state.erroPersistencia = ok ? null : "Não foi possível gravar os dados neste navegador. As alterações valem só nesta sessão.";
@@ -128,15 +129,27 @@ const App = (() => {
   }
 
   function marcarHistoricoExemplo() {
-    if (state.exemplo) state.demoRestante = true;
+    if (state.exemplo && state.dias.length > 0) state.demoRestante = true;
     state.exemplo = false;
+    if (state.dias.length === 0) state.demoRestante = false;
+  }
+
+  // Registros v2 anteriores ao selo "Histórico de exemplo" não têm o campo.
+  // Se ainda carregam o conjunto de produtos do exemplo, o histórico é simulado.
+  function legadoComHistoricoExemplo(estado) {
+    if (estado.demoRestante !== undefined || estado.exemplo) return false;
+    if (!state.dias.length || !state.produtos.length) return false;
+    const ids = new Set(Estado.IDS_EXEMPLO);
+    return state.produtos.every((p) => ids.has(p.id));
   }
 
   function aplicarEstado(estado) {
     state.produtos = Array.isArray(estado.produtos) ? estado.produtos : [];
     state.dias = Array.isArray(estado.dias) ? estado.dias : [];
     state.exemplo = Boolean(estado.exemplo);
-    state.demoRestante = Boolean(estado.demoRestante);
+    state.demoRestante = estado.demoRestante === undefined
+      ? legadoComHistoricoExemplo(estado)
+      : Boolean(estado.demoRestante);
     const dias = Number(estado.politica?.diasCobertura);
     state.diasCobertura = Number.isInteger(dias) && dias >= 1 && dias <= 7 ? dias : 1;
     if (!state.produtos.some((p) => p.id === state.produtoSelecionado)) {

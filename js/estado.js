@@ -270,6 +270,7 @@ const Estado = (() => {
     CHAVE, CHAVE_ANTERIOR, estadoVazio, estadoExemplo, validar, validarV1,
     migrarV1, carregar, salvar, normalizarDia, normalizarSemana,
     adicionarDias, adicionarSemanas,
+    IDS_EXEMPLO: PRODUTOS_EXEMPLO.map((p) => p.id),
     get ultimoErroSalvar() { return ultimoErroSalvar; },
   };
 })();
