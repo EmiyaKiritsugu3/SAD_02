@@ -1,0 +1,22 @@
+slides.html
+  s_f43611fdb81612::t_f83891daac320a 853
+  s_f43611fdb81612::t_9b5a1c125a7cda 851
+README.md
+  s_f43611fdb81612::t_77b604bfa45dad 13-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f00bf37293cd9be7e3859827d1d4a73bf583b469",
+  "prompts": {},
+  "sessions": {
+    "s_f43611fdb81612": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_db36004acffekl0TxDJOrM7hN0",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "EmiyaKiritsugu3 <inamarjunior2@gmail.com>"
+    }
+  }
+}
