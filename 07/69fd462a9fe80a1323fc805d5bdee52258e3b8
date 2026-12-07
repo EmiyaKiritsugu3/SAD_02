@@ -1,0 +1,25 @@
+js/app.js
+  s_f43611fdb81612::t_25005797afc5c8 111,117,132,134-143,150-152
+js/estado.js
+  s_f43611fdb81612::t_bb12a357a35df0 273
+README.md
+  s_f43611fdb81612::t_48bbc6a4ddb1ab 75
+index.html
+  s_f43611fdb81612::t_c2000f27e3571a 9,75-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0769fd462a9fe80a1323fc805d5bdee52258e3b8",
+  "prompts": {},
+  "sessions": {
+    "s_f43611fdb81612": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_db36004acffekl0TxDJOrM7hN0",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "EmiyaKiritsugu3 <inamarjunior2@gmail.com>"
+    }
+  }
+}
