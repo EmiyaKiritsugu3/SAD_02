@@ -1,0 +1,29 @@
+README.md
+  s_f43611fdb81612::t_de11db92b70a75 75
+js/app.js
+  s_f43611fdb81612::t_ed3b735546ece4 8,116
+  s_f43611fdb81612::t_554385858bc875 1076,1089
+  s_f43611fdb81612::t_a28374a4c57f0e 261-274,276-278,319
+  s_f43611fdb81612::t_5993a530c44cf7 1127,1165
+  s_f43611fdb81612::t_d2ba833eef8a3f 130-134,139
+  s_f43611fdb81612::t_476ccdab585eb2 632,780
+  s_f43611fdb81612::t_cf6071d598f3df 315-318
+index.html
+  s_f43611fdb81612::t_cbe2fdefb6f3bb 9,75-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b6861007c97faf5399449729b8c54fa39ddde648",
+  "prompts": {},
+  "sessions": {
+    "s_f43611fdb81612": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_db36004acffekl0TxDJOrM7hN0",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "EmiyaKiritsugu3 <inamarjunior2@gmail.com>"
+    }
+  }
+}
