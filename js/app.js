@@ -166,12 +166,16 @@ const App = (() => {
   function garantirSelecoes() {
     const ids = state.produtos.map((p) => p.id);
     if (!ids.includes(state.produtoPrevisao)) {
+      // Padrão da aba Previsão: o produto de maior receita no histórico.
+      // Receita (quantidade × preço) reflete o peso na decisão semanal melhor
+      // que o volume bruto, que favorece itens de giro diário como o pão.
       const ranking = state.produtos
         .map((p) => {
           const valores = Vendas.serieSemanal(state.dias, p.id).valores;
-          return { id: p.id, total: valores.reduce((soma, valor) => soma + valor, 0) };
+          const quantidade = valores.reduce((soma, valor) => soma + valor, 0);
+          return { id: p.id, quantidade, receita: quantidade * (Number(p.preco) || 0) };
         })
-        .sort((a, b) => b.total - a.total);
+        .sort((a, b) => b.receita - a.receita || b.quantidade - a.quantidade);
       state.produtoPrevisao = ranking[0]?.id ?? null;
     }
     const semanas = semanasDisponiveis();
