@@ -1,0 +1,21 @@
+js/app.js
+  s_f43611fdb81612::t_e8a424c00be9bd 911,932
+index.html
+  s_f43611fdb81612::t_5c918d215f69b0 9,75-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f3bae2240a5ac78c7ee554aea2250cd75e9a38ba",
+  "prompts": {},
+  "sessions": {
+    "s_f43611fdb81612": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_db36004acffekl0TxDJOrM7hN0",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "EmiyaKiritsugu3 <inamarjunior2@gmail.com>"
+    }
+  }
+}
