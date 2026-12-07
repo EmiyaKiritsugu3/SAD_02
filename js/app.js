@@ -908,7 +908,7 @@ segurança = ${fmtQtd(seguranca)} ${esc(produto.unidade)} (${esc(origemSeguranca
             <li>A previsão entra em <strong>necessidade = máx(0, previsão + segurança − estoque)</strong>.</li>
             <li>A segurança automática é a <strong>previsão de um dia × dias de cobertura</strong> (1 a 7).</li>
           </ul>
-          <p class="nota">O erro de cada método aparece na aba Previsão, em DAM e EPAM.</p>
+          <p class="nota">O erro do método escolhido para cada produto aparece na aba Previsão, em DAM e EPAM.</p>
         </section>
 
         <section class="card span-2" aria-labelledby="titulo-sobre-uso">
@@ -929,7 +929,7 @@ segurança = ${fmtQtd(seguranca)} ${esc(produto.unidade)} (${esc(origemSeguranca
             <div><h2 id="titulo-sobre-dados">Dados e fontes</h2><p>O que está carregado e o que é referência pública.</p></div>
           </div>
           <p>Ao abrir pela primeira vez, o app carrega uma <strong>série de demonstração</strong> — 52 semanas e 10 produtos — para mostrar o funcionamento. Ela não representa as vendas de um estabelecimento real.</p>
-          <p>Para trabalhar com dados reais, limpe primeiro a demonstração em <strong>Produtos</strong> → <strong>Limpar dados</strong>; depois cadastre seus produtos e lance as vendas na aba <strong>Vendas</strong>. Só então as previsões e compras passam a usar apenas os seus números.</p>
+          <p>Para trabalhar com dados reais, limpe primeiro a demonstração em <strong>Produtos</strong> → <strong>Limpar dados</strong> (a ação apaga os dados atuais); depois cadastre seus produtos e lance as vendas na aba <strong>Vendas</strong>. Só então as previsões e compras passam a usar apenas os seus números.</p>
           <h3 class="subtitulo-secao">Referências públicas consultadas</h3>
           <ul class="fonte-lista">
             <li><strong><a href="https://sidra.ibge.gov.br/tabela/8157" target="_blank" rel="noopener noreferrer">IBGE — POF 2017-2018</a></strong>Aquisição alimentar domiciliar per capita anual (kg/pessoa/ano) para o Nordeste, por produto.</li>
