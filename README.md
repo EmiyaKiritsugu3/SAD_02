@@ -85,12 +85,14 @@ Duas abas fecham os requisitos de apresentação do trabalho:
 
 A série de demonstração é ilustrativa. As referências públicas consultadas para calibrar volumes e preços ao usar dados reais são:
 
-| Fonte | Uso |
-|---|---|
-| IBGE — POF 2017-2018 | Aquisição alimentar domiciliar per capita anual (kg/pessoa/ano), Nordeste |
-| DIEESE / Conab — Cesta Básica | Preços médios por produto; Natal, out/2026: R$ 678,05 |
-| IBGE — Censo 2022 | Caicó/RN: 61.146 habitantes |
-| CEASA-RN | Boletim diário de preços de hortifrúti |
+| Fonte | Uso | Link |
+|---|---|---|
+| IBGE — POF 2017-2018 | Aquisição alimentar domiciliar per capita anual (kg/pessoa/ano), Nordeste | <https://sidra.ibge.gov.br/tabela/8157> |
+| DIEESE / Conab — Cesta Básica | Preços médios por produto; Natal, out/2026: R$ 678,05 | <https://www.dieese.org.br/cesta/> |
+| IBGE — Censo 2022 | Caicó/RN: 61.146 habitantes | <https://cidades.ibge.gov.br/brasil/rn/caico/panorama> |
+| CEASA-RN | Boletim diário de preços de hortifrúti | <https://transparencia.ceasa.rn.gov.br/> |
+
+Consultadas em 07/12/2026.
 
 ## Como rodar
 

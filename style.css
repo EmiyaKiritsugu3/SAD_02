@@ -521,6 +521,8 @@ tbody tr:last-child td { border-bottom: none; }
   font-size: 0.86rem;
 }
 .fonte-lista strong { display: block; color: var(--ink); }
+.fonte-lista a { color: var(--ink); text-decoration-color: var(--line-strong); }
+.fonte-lista a:hover { color: var(--terracotta-dark); }
 .equipe-membro { display: flex; gap: 18px; align-items: flex-start; }
 .equipe-avatar {
   flex: 0 0 auto;
@@ -604,7 +606,7 @@ a.botao { text-decoration: none; }
 @media (max-width: 640px) {
   .main { padding: 18px 14px 40px; }
   .cards-resumo { grid-template-columns: 1fr; }
-  .grid-2 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
   .form-grid { grid-template-columns: 1fr; }
   .form-grid .campo-largo { grid-column: span 1; }
   .equipe-membro { flex-direction: column; }

@@ -929,15 +929,15 @@ segurança = ${fmtQtd(seguranca)} ${esc(produto.unidade)} (${esc(origemSeguranca
             <div><h2 id="titulo-sobre-dados">Dados e fontes</h2><p>O que está carregado e o que é referência pública.</p></div>
           </div>
           <p>Ao abrir pela primeira vez, o app carrega uma <strong>série de demonstração</strong> — 52 semanas e 10 produtos — para mostrar o funcionamento. Ela não representa as vendas de um estabelecimento real.</p>
-          <p>Para trabalhar com dados reais, cadastre seus produtos e lance as vendas na aba <strong>Vendas</strong>: a partir daí o app usa apenas os seus números.</p>
+          <p>Para trabalhar com dados reais, limpe primeiro a demonstração em <strong>Produtos</strong> → <strong>Limpar dados</strong>; depois cadastre seus produtos e lance as vendas na aba <strong>Vendas</strong>. Só então as previsões e compras passam a usar apenas os seus números.</p>
           <h3 class="subtitulo-secao">Referências públicas consultadas</h3>
           <ul class="fonte-lista">
-            <li><strong>IBGE — POF 2017-2018</strong>Aquisição alimentar domiciliar per capita anual (kg/pessoa/ano) para o Nordeste, por produto.</li>
-            <li><strong>DIEESE / Conab — Cesta Básica</strong>Preços médios mensais por produto. Natal, outubro de 2026: R$ 678,05.</li>
-            <li><strong>IBGE — Censo 2022</strong>Caicó/RN: 61.146 habitantes.</li>
-            <li><strong>CEASA-RN</strong>Boletim diário de preços de hortifrúti.</li>
+            <li><strong><a href="https://sidra.ibge.gov.br/tabela/8157" target="_blank" rel="noopener noreferrer">IBGE — POF 2017-2018</a></strong>Aquisição alimentar domiciliar per capita anual (kg/pessoa/ano) para o Nordeste, por produto.</li>
+            <li><strong><a href="https://www.dieese.org.br/cesta/" target="_blank" rel="noopener noreferrer">DIEESE / Conab — Cesta Básica</a></strong>Preços médios mensais por produto. Natal, outubro de 2026: R$ 678,05.</li>
+            <li><strong><a href="https://cidades.ibge.gov.br/brasil/rn/caico/panorama" target="_blank" rel="noopener noreferrer">IBGE — Censo 2022</a></strong>Caicó/RN: 61.146 habitantes.</li>
+            <li><strong><a href="https://transparencia.ceasa.rn.gov.br/" target="_blank" rel="noopener noreferrer">CEASA-RN</a></strong>Boletim diário de preços de hortifrúti.</li>
           </ul>
-          <p class="nota">Essas fontes servem para calibrar volumes e preços quando o dono passa a usar os próprios dados. A série de demonstração é ilustrativa.</p>
+          <p class="nota">Essas fontes servem para calibrar volumes e preços quando o dono passa a usar os próprios dados. A série de demonstração é ilustrativa. Consultadas em 07/12/2026.</p>
         </section>
 
         <section class="card span-2" aria-labelledby="titulo-sobre-limites">
