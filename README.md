@@ -10,6 +10,8 @@ App estático que ajuda o dono de um mercadinho de bairro em Caicó/RN a decidir
 - **Site:** https://emiyakiritsugu3.github.io/SAD_02/
 - **Slides:** `slides.html` e `slides.pdf`
 
+![Tela de Compras: lista sugerida da semana, com previsão, estoque, segurança e custo por produto](slides/img/app-compras.png)
+
 ## Como funciona
 
 ### 1. Produtos
