@@ -72,7 +72,7 @@ Na primeira abertura, o app carrega 10 produtos e as últimas 52 semanas de vend
 - **Carregar exemplo** — restaura o conjunto de exemplo.
 - **Limpar dados** — apaga produtos e vendas e começa do zero.
 
-Qualquer edição remove o selo de exemplo. Os dados ficam no `localStorage` do navegador (`mercadinho-serido:v2`); nada é enviado a servidor. Se o navegador tiver o exemplo antigo de 12 semanas, ele é regenerado com 52 ao carregar; um exemplo editado (sem o selo) é preservado.
+Qualquer edição troca o selo para **Histórico de exemplo** — as vendas simuladas continuam no histórico e nas previsões. O selo **Seus dados** só aparece depois de **Limpar dados**. Os dados ficam no `localStorage` do navegador (`mercadinho-serido:v2`); nada é enviado a servidor. Se o navegador tiver o exemplo antigo de 12 semanas, ele é regenerado com 52 ao carregar; um exemplo editado (sem o selo) é preservado.
 
 ## Apresentação, instruções e contato
 

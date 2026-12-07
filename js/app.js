@@ -5,6 +5,7 @@ const App = (() => {
     produtos: [],
     dias: [],
     exemplo: false,
+    demoRestante: false,
     produtoSelecionado: null,
     dataSelecionada: Vendas.normalizarDia(new Date()),
     periodo: "semana",
@@ -112,6 +113,7 @@ const App = (() => {
       produtos: state.produtos,
       dias: state.dias,
       exemplo: state.exemplo,
+      demoRestante: state.demoRestante && state.dias.length > 0,
       politica: { diasCobertura: state.diasCobertura },
     });
     state.erroPersistencia = ok ? null : "Não foi possível gravar os dados neste navegador. As alterações valem só nesta sessão.";
@@ -125,10 +127,16 @@ const App = (() => {
     return ok;
   }
 
+  function marcarHistoricoExemplo() {
+    if (state.exemplo) state.demoRestante = true;
+    state.exemplo = false;
+  }
+
   function aplicarEstado(estado) {
     state.produtos = Array.isArray(estado.produtos) ? estado.produtos : [];
     state.dias = Array.isArray(estado.dias) ? estado.dias : [];
     state.exemplo = Boolean(estado.exemplo);
+    state.demoRestante = Boolean(estado.demoRestante);
     const dias = Number(estado.politica?.diasCobertura);
     state.diasCobertura = Number.isInteger(dias) && dias >= 1 && dias <= 7 ? dias : 1;
     if (!state.produtos.some((p) => p.id === state.produtoSelecionado)) {
@@ -250,9 +258,24 @@ const App = (() => {
     return `<div class="semana-label">Último dia<br><strong>${fmtDataLonga(ultimo)}</strong></div>`;
   }
 
+  function mostrarHistoricoExemplo() {
+    return state.demoRestante && state.dias.length > 0;
+  }
+
+  function avisoDados() {
+    if (state.exemplo) {
+      return `<div class="aviso"><strong>Dados de exemplo.</strong> Edite ou limpe em Produtos para usar os seus.</div>`;
+    }
+    if (mostrarHistoricoExemplo()) {
+      return `<div class="aviso"><strong>Histórico de exemplo.</strong> As vendas simuladas continuam nas previsões e compras. Use <strong>Limpar dados</strong> em Produtos para começar do zero.</div>`;
+    }
+    return "";
+  }
+
   function acoesProdutos() {
-    const rotulo = state.exemplo ? "Dados de exemplo" : "Seus dados";
-    return `<span class="badge ${state.exemplo ? "" : "ok"}">${rotulo}</span>`;
+    if (state.exemplo) return `<span class="badge">Dados de exemplo</span>`;
+    if (mostrarHistoricoExemplo()) return `<span class="badge">Histórico de exemplo</span>`;
+    return `<span class="badge ok">Seus dados</span>`;
   }
 
   function renderTopbar() {
@@ -289,7 +312,11 @@ const App = (() => {
       else botao.removeAttribute("aria-current");
     });
     const badge = document.getElementById("badge-exemplo");
-    if (badge) badge.hidden = !state.exemplo;
+    if (badge) {
+      const demo = state.exemplo || mostrarHistoricoExemplo();
+      badge.hidden = !demo;
+      badge.textContent = state.exemplo ? "Dados de exemplo" : "Histórico de exemplo";
+    }
     atualizarAvisoPersistencia();
     renderTopbar();
 
@@ -602,7 +629,7 @@ const App = (() => {
       : "";
 
     app.innerHTML = `
-      ${state.exemplo ? `<div class="aviso"><strong>Dados de exemplo.</strong> Edite ou limpe em Produtos para usar os seus.</div>` : ""}
+      ${avisoDados()}
       ${avisoSemVendas}
       ${avisoAtraso}
       <div class="cards-resumo">
@@ -750,7 +777,7 @@ segurança = ${fmtQtd(seguranca)} ${esc(produto.unidade)} (${esc(origemSeguranca
     const produtosComVenda = state.produtos.filter((p) => (resumo.porProduto[p.id]?.quantidade || 0) > 0).length;
 
     app.innerHTML = `
-      ${state.exemplo ? `<div class="aviso"><strong>Dados de exemplo.</strong> Edite ou limpe em Produtos para usar os seus.</div>` : ""}
+      ${avisoDados()}
       <section class="card" aria-labelledby="titulo-lancamento">
         <div class="card-head">
           <div><h2 id="titulo-lancamento" tabindex="-1">Lançamento do dia</h2><p>Escolha o dia, preencha as quantidades e salve.</p></div>
@@ -1046,7 +1073,7 @@ segurança = ${fmtQtd(seguranca)} ${esc(produto.unidade)} (${esc(origemSeguranca
     }
     try {
       state.dias = Vendas.salvarDia(state.dias, state.dataSelecionada, valores, state.produtos);
-      state.exemplo = false;
+      marcarHistoricoExemplo();
       salvarComAviso("Dia salvo.");
       render();
       document.getElementById("titulo-lancamento")?.focus();
@@ -1059,7 +1086,7 @@ segurança = ${fmtQtd(seguranca)} ${esc(produto.unidade)} (${esc(origemSeguranca
     if (!state.dias.some((d) => d.data === state.dataSelecionada)) return;
     if (!confirm(`Excluir as vendas do dia ${fmtDataLonga(state.dataSelecionada)}?`)) return;
     state.dias = Vendas.removerDia(state.dias, state.dataSelecionada);
-    state.exemplo = false;
+    marcarHistoricoExemplo();
     salvarComAviso("Dia excluído.");
     render();
   }
@@ -1097,7 +1124,7 @@ segurança = ${fmtQtd(seguranca)} ${esc(produto.unidade)} (${esc(origemSeguranca
       state.dias = Vendas.removerProduto(state.dias, id);
       if (state.produtoSelecionado === id) state.produtoSelecionado = state.produtos[0]?.id ?? null;
       state.produtoEditando = null;
-      state.exemplo = false;
+      marcarHistoricoExemplo();
       salvarComAviso("Produto removido.");
       render();
     } catch (err) {
@@ -1135,7 +1162,7 @@ segurança = ${fmtQtd(seguranca)} ${esc(produto.unidade)} (${esc(origemSeguranca
         state.produtoSelecionado = novo.id;
       }
       state.produtoEditando = null;
-      state.exemplo = false;
+      marcarHistoricoExemplo();
       salvarComAviso(mensagem);
       render();
       document.getElementById("titulo-lista-produtos")?.focus();
