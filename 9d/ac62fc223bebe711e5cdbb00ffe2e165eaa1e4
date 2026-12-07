@@ -1,0 +1,33 @@
+slides/roteiro.md
+  s_f43611fdb81612::t_621c9d06bad663 71
+style.css
+  s_f43611fdb81612::t_3c46c1d8873ed7 481-541,607,610
+js/app.js
+  s_f43611fdb81612::t_9f12f4950b8256 884-977
+  s_f43611fdb81612::t_c41508b4e8a229 1
+  s_f43611fdb81612::t_e36f7d8f866b7a 264-265,274-275,295-296
+README.md
+  s_f43611fdb81612::t_30d48c619e691d 132
+  s_f43611fdb81612::t_d084399b127235 116
+  s_f43611fdb81612::t_39a3ed3b7e0d7a 77-94
+index.html
+  s_f43611fdb81612::t_4ec7a1018bbf54 9,37-42,75-82
+slides.html
+  s_f43611fdb81612::t_9b9f45dfbea9a9 866
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9dac62fc223bebe711e5cdbb00ffe2e165eaa1e4",
+  "prompts": {},
+  "sessions": {
+    "s_f43611fdb81612": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_db36004acffekl0TxDJOrM7hN0",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "EmiyaKiritsugu3 <inamarjunior2@gmail.com>"
+    }
+  }
+}
